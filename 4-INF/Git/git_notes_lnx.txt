@@ -39,5 +39,5 @@
 
 UID: PistolMaravic
 EML: valmo74@hotmail.it
-PSW: eR4fp5?b!x   (password to be used only for GitHu8b login)
+PSW: eR4fp5?b!x   (password to be used only for GitHub login)
 TKN: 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   (token to be used as password whenever requested by Git command line as authentication)
