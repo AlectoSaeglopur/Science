@@ -1,0 +1,35 @@
+\babel@toc {english}{}\relax 
+\contentsline {section}{\numberline {1}Installation}{1}{section.1}%
+\contentsline {section}{\numberline {2}Setup}{1}{section.2}%
+\contentsline {section}{\numberline {3}Locations \& Syntax}{2}{section.3}%
+\contentsline {section}{\numberline {4}Create new local repository}{2}{section.4}%
+\contentsline {section}{\numberline {5}Commit to local repository}{3}{section.5}%
+\contentsline {section}{\numberline {6}Push to remote repository}{3}{section.6}%
+\contentsline {section}{\numberline {7}Objects \& IDs}{4}{section.7}%
+\contentsline {section}{\numberline {8}References \& Tags}{4}{section.8}%
+\contentsline {section}{\numberline {9}Ignore}{5}{section.9}%
+\contentsline {section}{\numberline {10}Branches}{7}{section.10}%
+\contentsline {section}{\numberline {11}Merging}{8}{section.11}%
+\contentsline {section}{\numberline {12}Conflicts}{10}{section.12}%
+\contentsline {section}{\numberline {13}Tracking-Branches}{11}{section.13}%
+\contentsline {section}{\numberline {14}Fetch, Pull \& Push}{12}{section.14}%
+\contentsline {section}{\numberline {15}Rebase \& History Rewriting}{13}{section.15}%
+\contentsline {section}{\numberline {16}Pull Request}{15}{section.16}%
+\contentsline {section}{\numberline {17}Forking}{16}{section.17}%
+\contentsline {section}{\numberline {18}Workflows}{16}{section.18}%
+\contentsline {section}{\numberline {19}Stash}{17}{section.19}%
+\contentsline {section}{\numberline {20}Submodules}{18}{section.20}%
+\contentsline {section}{\numberline {21}Reset}{19}{section.21}%
+\contentsline {section}{\numberline {22}Revert}{20}{section.22}%
+\contentsline {section}{\numberline {23}Restore}{20}{section.23}%
+\contentsline {section}{\numberline {24}Clean}{20}{section.24}%
+\contentsline {section}{\numberline {25}Log}{21}{section.25}%
+\contentsline {section}{\numberline {26}Show}{21}{section.26}%
+\contentsline {section}{\numberline {27}Diff}{21}{section.27}%
+\contentsline {section}{\numberline {28}Blame}{22}{section.28}%
+\contentsline {section}{\numberline {29}Cherry Pick}{22}{section.29}%
+\contentsline {section}{\numberline {30}Bisect}{23}{section.30}%
+\contentsline {section}{\numberline {31}Alias}{24}{section.31}%
+\contentsline {section}{\numberline {32}GUI}{24}{section.32}%
+\contentsline {section}{\numberline {33}Hooks}{25}{section.33}%
+\contentsline {section}{\numberline {34}Various}{26}{section.34}%

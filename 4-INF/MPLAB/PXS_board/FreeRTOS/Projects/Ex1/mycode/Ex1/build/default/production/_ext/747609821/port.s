@@ -1,0 +1,2271 @@
+	.file "C:\\Users\\Filippo\\Downloads\\FreeRTOS\\Projects\\Ex1\\mycode\\Ex1\\..\\..\\source\\portable\\MPLAB\\PIC24_dsPIC\\port.c"
+	.section	.debug_abbrev,info
+.Ldebug_abbrev0:
+	.section	.debug_info,info
+.Ldebug_info0:
+	.section	.debug_line,info
+.Ldebug_line0:
+	.section	.text,code
+.Ltext0:
+	.global	_uxCriticalNesting	; export
+	.section	.ndata,data,near
+	.align	2
+	.type	_uxCriticalNesting,@object
+	.size	_uxCriticalNesting, 2
+_uxCriticalNesting:
+	.word	239
+	.section	.text,code
+	.align	2
+	.global	_pxPortInitialiseStack	; export
+	.type	_pxPortInitialiseStack,@function
+_pxPortInitialiseStack:
+.LFB0:
+	.file 1 "../../source/portable/MPLAB/PIC24_dsPIC/port.c"
+	.loc 1 237 0
+	.set ___PA___,1
+	lnk	#64
+.LCFI0:
+	mov	w0,[w14+58]
+	mov	w1,[w14+60]
+	mov	w2,[w14+62]
+	.loc 1 241 0
+	add	w14,#4,w1
+	mov	#_C.5.24620,w2
+	
+	repeat	#27-1
+	mov	[w2++],[w1++]
+		
+	.loc 1 279 0
+	mov	[w14+60],w0
+	mov	w0,[w14+2]
+	.loc 1 280 0
+	mov	[w14+2],w1
+	mov	[w14+58],w0
+	mov	w1,[w0]
+	.loc 1 281 0
+	mov	[w14+58],w0
+	inc2	w0,w0
+	mov	w0,[w14+58]
+	.loc 1 286 0
+	mov	[w14+58],w0
+	clr	w1
+	mov	w1,[w0]
+	.loc 1 287 0
+	mov	[w14+58],w0
+	inc2	w0,w0
+	mov	w0,[w14+58]
+	.loc 1 290 0
+	mov	[w14+58],w0
+	clr	w1
+	mov	w1,[w0]
+	.loc 1 291 0
+	mov	[w14+58],w0
+	inc2	w0,w0
+	mov	w0,[w14+58]
+	.loc 1 294 0
+	mov	[w14+62],w1
+	mov	[w14+58],w0
+	mov	w1,[w0]
+	.loc 1 295 0
+	mov	[w14+58],w0
+	inc2	w0,w0
+	mov	w0,[w14+58]
+	.loc 1 297 0
+	clr	w0
+	mov	w0,[w14]
+	bra	.L2
+.L3:
+	.loc 1 299 0
+	mov	[w14],w0
+	add	w0,w0,w0
+	add	w0,#4,w0
+	mov	[w14+w0],w1
+	mov	[w14+58],w0
+	mov	w1,[w0]
+	.loc 1 300 0
+	mov	[w14+58],w0
+	inc2	w0,w0
+	mov	w0,[w14+58]
+	.loc 1 297 0
+	inc	[w14],[w14]
+.L2:
+	mov	[w14],w0
+	sub	w0,#26,[w15]
+	.set ___BP___,0
+	bra	leu,.L3
+	.loc 1 303 0
+	mov	_CORCON,w1
+	mov	[w14+58],w0
+	mov	w1,[w0]
+	.loc 1 304 0
+	mov	[w14+58],w0
+	inc2	w0,w0
+	mov	w0,[w14+58]
+	.loc 1 307 0
+	mov	_DSRPAG,w1
+	mov	[w14+58],w0
+	mov	w1,[w0]
+	.loc 1 308 0
+	mov	[w14+58],w0
+	inc2	w0,w0
+	mov	w0,[w14+58]
+	.loc 1 309 0
+	mov	_DSWPAG,w1
+	mov	[w14+58],w0
+	mov	w1,[w0]
+	.loc 1 310 0
+	mov	[w14+58],w0
+	inc2	w0,w0
+	mov	w0,[w14+58]
+	.loc 1 317 0
+	mov	[w14+58],w0
+	clr	w1
+	mov	w1,[w0]
+	.loc 1 318 0
+	mov	[w14+58],w0
+	inc2	w0,w0
+	mov	w0,[w14+58]
+	.loc 1 320 0
+	mov	[w14+58],w0
+	.loc 1 321 0
+	ulnk	
+	return	
+	.set ___PA___,0
+.LFE0:
+	.size	_pxPortInitialiseStack, .-_pxPortInitialiseStack
+	.align	2
+	.global	_xPortStartScheduler	; export
+	.type	_xPortStartScheduler,@function
+_xPortStartScheduler:
+.LFB1:
+	.loc 1 325 0
+	.set ___PA___,0
+	lnk	#0
+.LCFI1:
+	.loc 1 327 0
+	rcall	_vApplicationSetupTickTimerInterrupt
+	.loc 1 330 0
+; 330 "../../source/portable/MPLAB/PIC24_dsPIC/port.c" 1
+	MOV	_pxCurrentTCB, W0		
+MOV	[W0], W15				
+POP	W0						
+MOV	W0, _uxCriticalNesting	
+POP	DSWPAG					
+POP	DSRPAG					
+POP	CORCON					
+POP	DOENDH					
+POP	DOENDL					
+POP	DOSTARTH				
+POP	DOSTARTL				
+POP	DCOUNT					
+POP	ACCBU					
+POP	ACCBH					
+POP	ACCBL					
+POP	ACCAU					
+POP	ACCAH					
+POP	ACCAL					
+POP	TBLPAG					
+POP	RCOUNT					
+POP	W14						
+POP.D	W12						
+POP.D	W10						
+POP.D	W8						
+POP.D	W6						
+POP.D	W4						
+POP.D	W2						
+POP.D	W0						
+POP	SR						  
+	.loc 1 333 0
+; 333 "../../source/portable/MPLAB/PIC24_dsPIC/port.c" 1
+	return
+	.loc 1 336 0
+	mov	#1,w0
+	.loc 1 337 0
+	ulnk	
+	return	
+	.set ___PA___,0
+.LFE1:
+	.size	_xPortStartScheduler, .-_xPortStartScheduler
+	.align	2
+	.global	_vPortEndScheduler	; export
+	.type	_vPortEndScheduler,@function
+_vPortEndScheduler:
+.LFB2:
+	.loc 1 341 0
+	.set ___PA___,1
+	lnk	#0
+.LCFI2:
+	.loc 1 345 0
+	ulnk	
+	return	
+	.set ___PA___,0
+.LFE2:
+	.size	_vPortEndScheduler, .-_vPortEndScheduler
+	.align	2
+	.global	_Config_T1	; export
+	.type	_Config_T1,@function
+_Config_T1:
+.LFB3:
+	.loc 1 352 0
+	.set ___PA___,1
+	lnk	#0
+.LCFI3:
+	.loc 1 353 0
+	bclr.b	_T1CONbits+1,#7
+	.loc 1 354 0
+	bset.b	_T1CONbits,#1
+	.loc 1 355 0
+	mov	_T1CONbits,w1
+	mov	#768,w0
+	ior	w0,w1,w0
+	mov	w0,_T1CONbits
+	.loc 1 356 0
+	bclr.b	_T1CONbits,#7
+	.loc 1 357 0
+	mov	_T1CONbits,w1
+	mov	#-49,w0
+	and	w1,w0,w0
+	mov	w0,_T1CONbits
+	.loc 1 358 0
+	mov	#8000,w0
+	mov	w0,_PR1
+	.loc 1 359 0
+	clr	_TMR1
+	.loc 1 360 0
+	mov	_IPC0bits,w1
+	mov	#-113,w0
+	and	w1,w0,w0
+	bset	w0,#4
+	mov	w0,_IPC0bits
+	.loc 1 361 0
+	bclr.b	_IFS0bits,#1
+	.loc 1 362 0
+	bset.b	_IEC0bits,#1
+	.loc 1 363 0
+	bset.b	_T1CONbits+1,#7
+	.loc 1 364 0
+	ulnk	
+	return	
+	.set ___PA___,0
+.LFE3:
+	.size	_Config_T1, .-_Config_T1
+	.align	2
+	.global	_vApplicationSetupTickTimerInterrupt	; export
+	.type	_vApplicationSetupTickTimerInterrupt,@function
+_vApplicationSetupTickTimerInterrupt:
+.LFB4:
+	.loc 1 372 0
+	.set ___PA___,1
+	lnk	#0
+.LCFI4:
+	.loc 1 373 0
+	rcall	_Config_T1
+	.loc 1 374 0
+	ulnk	
+	return	
+	.set ___PA___,0
+.LFE4:
+	.size	_vApplicationSetupTickTimerInterrupt, .-_vApplicationSetupTickTimerInterrupt
+	.align	2
+	.global	_vPortEnterCritical	; export
+	.type	_vPortEnterCritical,@function
+_vPortEnterCritical:
+.LFB5:
+	.loc 1 379 0
+	.set ___PA___,0
+	lnk	#0
+.LCFI5:
+	.loc 1 380 0
+	mov	_SRbits,w1
+	mov	#-225,w0
+	and	w1,w0,w0
+	bset	w0,#5
+	mov	w0,_SRbits
+	nop	
+; 380 "../../source/portable/MPLAB/PIC24_dsPIC/port.c" 1
+	NOP
+	.loc 1 381 0
+	mov	_uxCriticalNesting,w0
+	inc	w0,w0
+	mov	w0,_uxCriticalNesting
+	.loc 1 382 0
+	ulnk	
+	return	
+	.set ___PA___,0
+.LFE5:
+	.size	_vPortEnterCritical, .-_vPortEnterCritical
+	.align	2
+	.global	_vPortExitCritical	; export
+	.type	_vPortExitCritical,@function
+_vPortExitCritical:
+.LFB6:
+	.loc 1 386 0
+	.set ___PA___,1
+	lnk	#0
+.LCFI6:
+	.loc 1 388 0
+	mov	_uxCriticalNesting,w0
+	dec	w0,w0
+	mov	w0,_uxCriticalNesting
+	.loc 1 389 0
+	mov	_uxCriticalNesting,w0
+	cp0	w0
+	.set ___BP___,0
+	bra	nz,.L9
+	.loc 1 391 0
+	mov	_SRbits,w1
+	mov	#-225,w0
+	and	w1,w0,w0
+	mov	w0,_SRbits
+	nop	
+.L9:
+	.loc 1 393 0
+	ulnk	
+	return	
+	.set ___PA___,0
+.LFE6:
+	.size	_vPortExitCritical, .-_vPortExitCritical
+	.section	.isr.text,code,keep
+	.align	2
+	.global	__T1Interrupt	; export
+	.type	__T1Interrupt,@function
+__T1Interrupt:
+	.section	.isr.text,code,keep
+.LFB7:
+	.section	.isr.text,code,keep
+	.loc 1 400 0
+	.set ___PA___,0
+	push	_RCOUNT
+.LCFI7:
+	mov.d	w0,[w15++]
+.LCFI8:
+	mov.d	w2,[w15++]
+.LCFI9:
+	mov.d	w4,[w15++]
+.LCFI10:
+	mov.d	w6,[w15++]
+.LCFI11:
+	push	_DSRPAG
+.LCFI12:
+	push	_DSWPAG
+.LCFI13:
+	mov	#1,w0
+	mov	w0,_DSWPAG
+	mov	#__const_psvpage,w0
+	movpag	w0,DSRPAG
+	lnk	#0
+.LCFI14:
+	.section	.isr.text,code,keep
+	.loc 1 401 0
+	bclr.b	_IFS0bits,#1
+	.section	.isr.text,code,keep
+	.loc 1 402 0
+	rcall	_xTaskIncrementTick
+	cp0	w0
+	.set ___BP___,0
+	bra	z,.L11
+	.section	.isr.text,code,keep
+	.loc 1 403 0
+; 403 "../../source/portable/MPLAB/PIC24_dsPIC/port.c" 1
+	CALL _vPortYield			
+NOP					  
+.L11:
+	.section	.isr.text,code,keep
+	.loc 1 405 0
+	ulnk	
+	pop	_DSWPAG
+	pop	_DSRPAG
+	mov.d	[--w15],w6
+	mov.d	[--w15],w4
+	mov.d	[--w15],w2
+	mov.d	[--w15],w0
+	pop	_RCOUNT
+	retfie	
+	.set ___PA___,0
+.LFE7:
+	.size	__T1Interrupt, .-__T1Interrupt
+	.section	.const,psv,page
+	.align	2
+	.type	_C.5.24620,@object
+	.size	_C.5.24620, 54
+_C.5.24620:
+	.word	4369
+	.word	8738
+	.word	13107
+	.word	17476
+	.word	21845
+	.word	26214
+	.word	30583
+	.word	-30584
+	.word	-26215
+	.word	-21846
+	.word	-17477
+	.word	-13108
+	.word	-8739
+	.word	-4370
+	.word	-12850
+	.word	-21588
+	.word	514
+	.word	771
+	.word	1028
+	.word	1285
+	.word	1542
+	.word	1799
+	.word	2056
+	.word	2314
+	.word	4112
+	.word	4368
+	.word	4626
+	.section	.debug_frame,info
+.Lframe0:
+	.4byte	.LECIE0-.LSCIE0
+.LSCIE0:
+	.4byte	0xffffffff
+	.byte	0x1
+	.byte	0
+	.uleb128 0x1
+	.sleb128 2
+	.byte	0x25
+	.byte	0x12
+	.uleb128 0xf
+	.sleb128 -2
+	.byte	0x9
+	.uleb128 0x25
+	.uleb128 0xf
+	.align	4
+.LECIE0:
+.LSFDE0:
+	.4byte	.LEFDE0-.LASFDE0
+.LASFDE0:
+	.4byte	.Lframe0
+	.4byte	.LFB0
+	.4byte	.LFE0-.LFB0
+	.byte	0x4
+	.4byte	.LCFI0-.LFB0
+	.byte	0x12
+	.uleb128 0xe
+	.sleb128 -3
+	.byte	0x8e
+	.uleb128 0x2
+	.align	4
+.LEFDE0:
+.LSFDE2:
+	.4byte	.LEFDE2-.LASFDE2
+.LASFDE2:
+	.4byte	.Lframe0
+	.4byte	.LFB1
+	.4byte	.LFE1-.LFB1
+	.byte	0x4
+	.4byte	.LCFI1-.LFB1
+	.byte	0x12
+	.uleb128 0xe
+	.sleb128 -3
+	.byte	0x8e
+	.uleb128 0x2
+	.align	4
+.LEFDE2:
+.LSFDE4:
+	.4byte	.LEFDE4-.LASFDE4
+.LASFDE4:
+	.4byte	.Lframe0
+	.4byte	.LFB2
+	.4byte	.LFE2-.LFB2
+	.byte	0x4
+	.4byte	.LCFI2-.LFB2
+	.byte	0x12
+	.uleb128 0xe
+	.sleb128 -3
+	.byte	0x8e
+	.uleb128 0x2
+	.align	4
+.LEFDE4:
+.LSFDE6:
+	.4byte	.LEFDE6-.LASFDE6
+.LASFDE6:
+	.4byte	.Lframe0
+	.4byte	.LFB3
+	.4byte	.LFE3-.LFB3
+	.byte	0x4
+	.4byte	.LCFI3-.LFB3
+	.byte	0x12
+	.uleb128 0xe
+	.sleb128 -3
+	.byte	0x8e
+	.uleb128 0x2
+	.align	4
+.LEFDE6:
+.LSFDE8:
+	.4byte	.LEFDE8-.LASFDE8
+.LASFDE8:
+	.4byte	.Lframe0
+	.4byte	.LFB4
+	.4byte	.LFE4-.LFB4
+	.byte	0x4
+	.4byte	.LCFI4-.LFB4
+	.byte	0x12
+	.uleb128 0xe
+	.sleb128 -3
+	.byte	0x8e
+	.uleb128 0x2
+	.align	4
+.LEFDE8:
+.LSFDE10:
+	.4byte	.LEFDE10-.LASFDE10
+.LASFDE10:
+	.4byte	.Lframe0
+	.4byte	.LFB5
+	.4byte	.LFE5-.LFB5
+	.byte	0x4
+	.4byte	.LCFI5-.LFB5
+	.byte	0x12
+	.uleb128 0xe
+	.sleb128 -3
+	.byte	0x8e
+	.uleb128 0x2
+	.align	4
+.LEFDE10:
+.LSFDE12:
+	.4byte	.LEFDE12-.LASFDE12
+.LASFDE12:
+	.4byte	.Lframe0
+	.4byte	.LFB6
+	.4byte	.LFE6-.LFB6
+	.byte	0x4
+	.4byte	.LCFI6-.LFB6
+	.byte	0x12
+	.uleb128 0xe
+	.sleb128 -3
+	.byte	0x8e
+	.uleb128 0x2
+	.align	4
+.LEFDE12:
+.LSFDE14:
+	.4byte	.LEFDE14-.LASFDE14
+.LASFDE14:
+	.4byte	.Lframe0
+	.4byte	.LFB7
+	.4byte	.LFE7-.LFB7
+	.byte	0x4
+	.4byte	.LCFI8-.LFB7
+	.byte	0x13
+	.sleb128 -5
+	.byte	0x4
+	.4byte	.LCFI9-.LCFI8
+	.byte	0x13
+	.sleb128 -7
+	.byte	0x4
+	.4byte	.LCFI10-.LCFI9
+	.byte	0x13
+	.sleb128 -9
+	.byte	0x4
+	.4byte	.LCFI11-.LCFI10
+	.byte	0x13
+	.sleb128 -11
+	.byte	0x4
+	.4byte	.LCFI13-.LCFI11
+	.byte	0x86
+	.uleb128 0x9
+	.byte	0x84
+	.uleb128 0x7
+	.byte	0x82
+	.uleb128 0x5
+	.byte	0x80
+	.uleb128 0x3
+	.byte	0x4
+	.4byte	.LCFI14-.LCFI13
+	.byte	0x13
+	.sleb128 -13
+	.byte	0x12
+	.uleb128 0xe
+	.sleb128 -14
+	.byte	0x8e
+	.uleb128 0xd
+	.align	4
+.LEFDE14:
+	.section	.text,code
+.Letext0:
+	.file 2 "C:/Program Files/Microchip/MPLABX/v5.45/packs/Microchip/dsPIC33CH-MP_DFP/1.4.161/xc16/bin/..\\support\\dsPIC33C\\h/p33CH512MP508.h"
+	.file 3 "c:\\program files\\microchip\\xc16\\v1.61\\bin\\bin\\../..\\include\\lega-c/stdint.h"
+	.file 4 "../../source/include/projdefs.h"
+	.file 5 "../../source/include/../../Source/portable/MPLAB/PIC24_dsPIC/portmacro.h"
+	.section	.debug_info,info
+	.4byte	0xa8d
+	.2byte	0x2
+	.4byte	.Ldebug_abbrev0
+	.byte	0x4
+	.uleb128 0x1
+	.asciz	"GNU C 4.5.1 (XC16, Microchip v1.61) (B) Build date: Oct 23 2020"
+	.byte	0x1
+	.asciz	"../../source/portable/MPLAB/PIC24_dsPIC/port.c"
+	.asciz	"C:\\Users\\Filippo\\Downloads\\FreeRTOS\\Projects\\Ex1\\mycode\\Ex1"
+	.4byte	.Ltext0
+	.4byte	.Letext0
+	.4byte	.Ldebug_line0
+	.uleb128 0x2
+	.byte	0x2
+	.uleb128 0x3
+	.byte	0x8
+	.byte	0x5
+	.asciz	"long long int"
+	.uleb128 0x3
+	.byte	0x8
+	.byte	0x7
+	.asciz	"long long unsigned int"
+	.uleb128 0x3
+	.byte	0x2
+	.byte	0x7
+	.asciz	"short unsigned int"
+	.uleb128 0x3
+	.byte	0x2
+	.byte	0x7
+	.asciz	"unsigned int"
+	.uleb128 0x3
+	.byte	0x2
+	.byte	0x5
+	.asciz	"int"
+	.uleb128 0x3
+	.byte	0x4
+	.byte	0x5
+	.asciz	"long int"
+	.uleb128 0x3
+	.byte	0x1
+	.byte	0x6
+	.asciz	"signed char"
+	.uleb128 0x3
+	.byte	0x1
+	.byte	0x8
+	.asciz	"unsigned char"
+	.uleb128 0x4
+	.asciz	"uint16_t"
+	.byte	0x3
+	.byte	0x31
+	.4byte	0x107
+	.uleb128 0x3
+	.byte	0x4
+	.byte	0x7
+	.asciz	"long unsigned int"
+	.uleb128 0x5
+	.byte	0x2
+	.byte	0x2
+	.byte	0x87
+	.4byte	0x258
+	.uleb128 0x6
+	.asciz	"C"
+	.byte	0x2
+	.byte	0x88
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0xf
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0x6
+	.asciz	"Z"
+	.byte	0x2
+	.byte	0x89
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0xe
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0x6
+	.asciz	"OV"
+	.byte	0x2
+	.byte	0x8a
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0xd
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0x6
+	.asciz	"N"
+	.byte	0x2
+	.byte	0x8b
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0xc
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0x6
+	.asciz	"RA"
+	.byte	0x2
+	.byte	0x8c
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0xb
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0x6
+	.asciz	"IPL"
+	.byte	0x2
+	.byte	0x8d
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x3
+	.byte	0x8
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0x6
+	.asciz	"DC"
+	.byte	0x2
+	.byte	0x8e
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x7
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0x6
+	.asciz	"DA"
+	.byte	0x2
+	.byte	0x8f
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x6
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0x6
+	.asciz	"SAB"
+	.byte	0x2
+	.byte	0x90
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x5
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0x6
+	.asciz	"OAB"
+	.byte	0x2
+	.byte	0x91
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x4
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0x6
+	.asciz	"SB"
+	.byte	0x2
+	.byte	0x92
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x3
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0x6
+	.asciz	"SA"
+	.byte	0x2
+	.byte	0x93
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x2
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0x6
+	.asciz	"OB"
+	.byte	0x2
+	.byte	0x94
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x1
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0x6
+	.asciz	"OA"
+	.byte	0x2
+	.byte	0x95
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x0
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.byte	0x0
+	.uleb128 0x5
+	.byte	0x2
+	.byte	0x2
+	.byte	0x97
+	.4byte	0x297
+	.uleb128 0x6
+	.asciz	"IPL0"
+	.byte	0x2
+	.byte	0x99
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0xa
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0x6
+	.asciz	"IPL1"
+	.byte	0x2
+	.byte	0x9a
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x9
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0x6
+	.asciz	"IPL2"
+	.byte	0x2
+	.byte	0x9b
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x8
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.byte	0x0
+	.uleb128 0x7
+	.byte	0x2
+	.byte	0x2
+	.byte	0x86
+	.4byte	0x2aa
+	.uleb128 0x8
+	.4byte	0x16f
+	.uleb128 0x8
+	.4byte	0x258
+	.byte	0x0
+	.uleb128 0x9
+	.asciz	"tagSRBITS"
+	.byte	0x2
+	.byte	0x2
+	.byte	0x85
+	.4byte	0x2c5
+	.uleb128 0xa
+	.4byte	0x297
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.byte	0x0
+	.uleb128 0x4
+	.asciz	"SRBITS"
+	.byte	0x2
+	.byte	0x9e
+	.4byte	0x2aa
+	.uleb128 0xb
+	.asciz	"tagT1CONBITS"
+	.byte	0x2
+	.byte	0x2
+	.2byte	0x522
+	.4byte	0x3ae
+	.uleb128 0xc
+	.asciz	"TCS"
+	.byte	0x2
+	.2byte	0x524
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0xe
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"TSYNC"
+	.byte	0x2
+	.2byte	0x525
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0xd
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"TCKPS"
+	.byte	0x2
+	.2byte	0x527
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x2
+	.byte	0xa
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"TGATE"
+	.byte	0x2
+	.2byte	0x529
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x8
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"TECS"
+	.byte	0x2
+	.2byte	0x52a
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x2
+	.byte	0x6
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"PRWIP"
+	.byte	0x2
+	.2byte	0x52b
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x5
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"TMWIP"
+	.byte	0x2
+	.2byte	0x52c
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x4
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"TMWDIS"
+	.byte	0x2
+	.2byte	0x52d
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x3
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"TSIDL"
+	.byte	0x2
+	.2byte	0x52e
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x2
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"TON"
+	.byte	0x2
+	.2byte	0x530
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x0
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.byte	0x0
+	.uleb128 0xd
+	.asciz	"T1CONBITS"
+	.byte	0x2
+	.2byte	0x531
+	.4byte	0x2d3
+	.uleb128 0xb
+	.asciz	"tagIFS0BITS"
+	.byte	0x2
+	.byte	0x2
+	.2byte	0x3435
+	.4byte	0x512
+	.uleb128 0xc
+	.asciz	"INT0IF"
+	.byte	0x2
+	.2byte	0x3436
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0xf
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"T1IF"
+	.byte	0x2
+	.2byte	0x3437
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0xe
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"CNAIF"
+	.byte	0x2
+	.2byte	0x3438
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0xd
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"CNBIF"
+	.byte	0x2
+	.2byte	0x3439
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0xc
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"DMA0IF"
+	.byte	0x2
+	.2byte	0x343a
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0xb
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"CCP1IF"
+	.byte	0x2
+	.2byte	0x343c
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x9
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"CCT1IF"
+	.byte	0x2
+	.2byte	0x343d
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x8
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"DMA1IF"
+	.byte	0x2
+	.2byte	0x343e
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x7
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"SPI1RXIF"
+	.byte	0x2
+	.2byte	0x343f
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x6
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"SPI1TXIF"
+	.byte	0x2
+	.2byte	0x3440
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x5
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"U1RXIF"
+	.byte	0x2
+	.2byte	0x3441
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x4
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"U1TXIF"
+	.byte	0x2
+	.2byte	0x3442
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x3
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"ECCSBEIF"
+	.byte	0x2
+	.2byte	0x3443
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x2
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"NVMIF"
+	.byte	0x2
+	.2byte	0x3444
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x1
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"INT1IF"
+	.byte	0x2
+	.2byte	0x3445
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x0
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.byte	0x0
+	.uleb128 0xd
+	.asciz	"IFS0BITS"
+	.byte	0x2
+	.2byte	0x3446
+	.4byte	0x3c0
+	.uleb128 0xb
+	.asciz	"tagIEC0BITS"
+	.byte	0x2
+	.byte	0x2
+	.2byte	0x3518
+	.4byte	0x675
+	.uleb128 0xc
+	.asciz	"INT0IE"
+	.byte	0x2
+	.2byte	0x3519
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0xf
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"T1IE"
+	.byte	0x2
+	.2byte	0x351a
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0xe
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"CNAIE"
+	.byte	0x2
+	.2byte	0x351b
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0xd
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"CNBIE"
+	.byte	0x2
+	.2byte	0x351c
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0xc
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"DMA0IE"
+	.byte	0x2
+	.2byte	0x351d
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0xb
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"CCP1IE"
+	.byte	0x2
+	.2byte	0x351f
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x9
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"CCT1IE"
+	.byte	0x2
+	.2byte	0x3520
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x8
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"DMA1IE"
+	.byte	0x2
+	.2byte	0x3521
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x7
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"SPI1RXIE"
+	.byte	0x2
+	.2byte	0x3522
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x6
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"SPI1TXIE"
+	.byte	0x2
+	.2byte	0x3523
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x5
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"U1RXIE"
+	.byte	0x2
+	.2byte	0x3524
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x4
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"U1TXIE"
+	.byte	0x2
+	.2byte	0x3525
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x3
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"ECCSBEIE"
+	.byte	0x2
+	.2byte	0x3526
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x2
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"NVMIE"
+	.byte	0x2
+	.2byte	0x3527
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x1
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"INT1IE"
+	.byte	0x2
+	.2byte	0x3528
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x1
+	.byte	0x0
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.byte	0x0
+	.uleb128 0xd
+	.asciz	"IEC0BITS"
+	.byte	0x2
+	.2byte	0x3529
+	.4byte	0x523
+	.uleb128 0xb
+	.asciz	"tagIPC0BITS"
+	.byte	0x2
+	.byte	0x2
+	.2byte	0x35fb
+	.4byte	0x6ec
+	.uleb128 0xc
+	.asciz	"INT0IP"
+	.byte	0x2
+	.2byte	0x35fc
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x3
+	.byte	0xd
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"T1IP"
+	.byte	0x2
+	.2byte	0x35fe
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x3
+	.byte	0x9
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"CNAIP"
+	.byte	0x2
+	.2byte	0x3600
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x3
+	.byte	0x5
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.uleb128 0xc
+	.asciz	"CNBIP"
+	.byte	0x2
+	.2byte	0x3602
+	.4byte	0x14a
+	.byte	0x2
+	.byte	0x3
+	.byte	0x1
+	.byte	0x2
+	.byte	0x23
+	.uleb128 0x0
+	.byte	0x0
+	.uleb128 0xd
+	.asciz	"IPC0BITS"
+	.byte	0x2
+	.2byte	0x3603
+	.4byte	0x686
+	.uleb128 0x3
+	.byte	0x1
+	.byte	0x6
+	.asciz	"char"
+	.uleb128 0x4
+	.asciz	"TaskFunction_t"
+	.byte	0x4
+	.byte	0x4d
+	.4byte	0x71b
+	.uleb128 0xe
+	.byte	0x2
+	.4byte	0x721
+	.uleb128 0xf
+	.byte	0x1
+	.4byte	0x72d
+	.uleb128 0x10
+	.4byte	0xc4
+	.byte	0x0
+	.uleb128 0x4
+	.asciz	"StackType_t"
+	.byte	0x5
+	.byte	0x60
+	.4byte	0x14a
+	.uleb128 0x4
+	.asciz	"BaseType_t"
+	.byte	0x5
+	.byte	0x61
+	.4byte	0x752
+	.uleb128 0x3
+	.byte	0x2
+	.byte	0x5
+	.asciz	"short int"
+	.uleb128 0x4
+	.asciz	"UBaseType_t"
+	.byte	0x5
+	.byte	0x62
+	.4byte	0xf1
+	.uleb128 0xe
+	.byte	0x2
+	.4byte	0x72d
+	.uleb128 0x11
+	.byte	0x1
+	.asciz	"pxPortInitialiseStack"
+	.byte	0x1
+	.byte	0xec
+	.byte	0x1
+	.4byte	0x772
+	.4byte	.LFB0
+	.4byte	.LFE0
+	.byte	0x1
+	.byte	0x5e
+	.4byte	0x81a
+	.uleb128 0x12
+	.asciz	"pxTopOfStack"
+	.byte	0x1
+	.byte	0xec
+	.4byte	0x772
+	.byte	0x2
+	.byte	0x7e
+	.sleb128 58
+	.uleb128 0x12
+	.asciz	"pxCode"
+	.byte	0x1
+	.byte	0xec
+	.4byte	0x705
+	.byte	0x2
+	.byte	0x7e
+	.sleb128 60
+	.uleb128 0x12
+	.asciz	"pvParameters"
+	.byte	0x1
+	.byte	0xec
+	.4byte	0xc4
+	.byte	0x2
+	.byte	0x7e
+	.sleb128 62
+	.uleb128 0x13
+	.asciz	"usCode"
+	.byte	0x1
+	.byte	0xee
+	.4byte	0x81a
+	.byte	0x2
+	.byte	0x7e
+	.sleb128 2
+	.uleb128 0x13
+	.asciz	"i"
+	.byte	0x1
+	.byte	0xef
+	.4byte	0x75f
+	.byte	0x2
+	.byte	0x7e
+	.sleb128 0
+	.uleb128 0x13
+	.asciz	"xInitialStack"
+	.byte	0x1
+	.byte	0xf1
+	.4byte	0x82f
+	.byte	0x2
+	.byte	0x7e
+	.sleb128 4
+	.byte	0x0
+	.uleb128 0x14
+	.4byte	0x14a
+	.uleb128 0x15
+	.4byte	0x72d
+	.4byte	0x82f
+	.uleb128 0x16
+	.4byte	0x107
+	.byte	0x1a
+	.byte	0x0
+	.uleb128 0x17
+	.4byte	0x81f
+	.uleb128 0x18
+	.byte	0x1
+	.asciz	"xPortStartScheduler"
+	.byte	0x1
+	.2byte	0x144
+	.byte	0x1
+	.4byte	0x740
+	.4byte	.LFB1
+	.4byte	.LFE1
+	.byte	0x1
+	.byte	0x5e
+	.uleb128 0x19
+	.byte	0x1
+	.asciz	"vPortEndScheduler"
+	.byte	0x1
+	.2byte	0x154
+	.byte	0x1
+	.4byte	.LFB2
+	.4byte	.LFE2
+	.byte	0x1
+	.byte	0x5e
+	.uleb128 0x19
+	.byte	0x1
+	.asciz	"Config_T1"
+	.byte	0x1
+	.2byte	0x160
+	.byte	0x1
+	.4byte	.LFB3
+	.4byte	.LFE3
+	.byte	0x1
+	.byte	0x5e
+	.uleb128 0x19
+	.byte	0x1
+	.asciz	"vApplicationSetupTickTimerInterrupt"
+	.byte	0x1
+	.2byte	0x174
+	.byte	0x1
+	.4byte	.LFB4
+	.4byte	.LFE4
+	.byte	0x1
+	.byte	0x5e
+	.uleb128 0x19
+	.byte	0x1
+	.asciz	"vPortEnterCritical"
+	.byte	0x1
+	.2byte	0x17a
+	.byte	0x1
+	.4byte	.LFB5
+	.4byte	.LFE5
+	.byte	0x1
+	.byte	0x5e
+	.uleb128 0x19
+	.byte	0x1
+	.asciz	"vPortExitCritical"
+	.byte	0x1
+	.2byte	0x181
+	.byte	0x1
+	.4byte	.LFB6
+	.4byte	.LFE6
+	.byte	0x1
+	.byte	0x5e
+	.uleb128 0x19
+	.byte	0x1
+	.asciz	"_T1Interrupt"
+	.byte	0x1
+	.2byte	0x190
+	.byte	0x1
+	.4byte	.LFB7
+	.4byte	.LFE7
+	.byte	0x1
+	.byte	0x5e
+	.uleb128 0x1a
+	.asciz	"DSRPAG"
+	.byte	0x2
+	.byte	0x6a
+	.4byte	0x81a
+	.byte	0x1
+	.byte	0x1
+	.uleb128 0x1a
+	.asciz	"DSWPAG"
+	.byte	0x2
+	.byte	0x71
+	.4byte	0x81a
+	.byte	0x1
+	.byte	0x1
+	.uleb128 0x1a
+	.asciz	"SRbits"
+	.byte	0x2
+	.byte	0x9f
+	.4byte	0x95e
+	.byte	0x1
+	.byte	0x1
+	.uleb128 0x14
+	.4byte	0x2c5
+	.uleb128 0x1a
+	.asciz	"CORCON"
+	.byte	0x2
+	.byte	0xa2
+	.4byte	0x81a
+	.byte	0x1
+	.byte	0x1
+	.uleb128 0x1b
+	.4byte	.LASF0
+	.byte	0x2
+	.2byte	0x532
+	.4byte	0x981
+	.byte	0x1
+	.byte	0x1
+	.uleb128 0x14
+	.4byte	0x3ae
+	.uleb128 0x1c
+	.asciz	"TMR1"
+	.byte	0x2
+	.2byte	0x535
+	.4byte	0x81a
+	.byte	0x1
+	.byte	0x1
+	.uleb128 0x1c
+	.asciz	"PR1"
+	.byte	0x2
+	.2byte	0x537
+	.4byte	0x81a
+	.byte	0x1
+	.byte	0x1
+	.uleb128 0x1b
+	.4byte	.LASF1
+	.byte	0x2
+	.2byte	0x3447
+	.4byte	0x9b1
+	.byte	0x1
+	.byte	0x1
+	.uleb128 0x14
+	.4byte	0x512
+	.uleb128 0x1b
+	.4byte	.LASF2
+	.byte	0x2
+	.2byte	0x352a
+	.4byte	0x9c4
+	.byte	0x1
+	.byte	0x1
+	.uleb128 0x14
+	.4byte	0x675
+	.uleb128 0x1b
+	.4byte	.LASF3
+	.byte	0x2
+	.2byte	0x3604
+	.4byte	0x9d7
+	.byte	0x1
+	.byte	0x1
+	.uleb128 0x14
+	.4byte	0x6ec
+	.uleb128 0x1d
+	.4byte	.LASF4
+	.byte	0x1
+	.byte	0x6b
+	.4byte	0x75f
+	.byte	0x1
+	.byte	0x1
+	.uleb128 0x1a
+	.asciz	"DSRPAG"
+	.byte	0x2
+	.byte	0x6a
+	.4byte	0x81a
+	.byte	0x1
+	.byte	0x1
+	.uleb128 0x1a
+	.asciz	"DSWPAG"
+	.byte	0x2
+	.byte	0x71
+	.4byte	0x81a
+	.byte	0x1
+	.byte	0x1
+	.uleb128 0x1a
+	.asciz	"SRbits"
+	.byte	0x2
+	.byte	0x9f
+	.4byte	0x95e
+	.byte	0x1
+	.byte	0x1
+	.uleb128 0x1a
+	.asciz	"CORCON"
+	.byte	0x2
+	.byte	0xa2
+	.4byte	0x81a
+	.byte	0x1
+	.byte	0x1
+	.uleb128 0x1b
+	.4byte	.LASF0
+	.byte	0x2
+	.2byte	0x532
+	.4byte	0x981
+	.byte	0x1
+	.byte	0x1
+	.uleb128 0x1c
+	.asciz	"TMR1"
+	.byte	0x2
+	.2byte	0x535
+	.4byte	0x81a
+	.byte	0x1
+	.byte	0x1
+	.uleb128 0x1c
+	.asciz	"PR1"
+	.byte	0x2
+	.2byte	0x537
+	.4byte	0x81a
+	.byte	0x1
+	.byte	0x1
+	.uleb128 0x1b
+	.4byte	.LASF1
+	.byte	0x2
+	.2byte	0x3447
+	.4byte	0x9b1
+	.byte	0x1
+	.byte	0x1
+	.uleb128 0x1b
+	.4byte	.LASF2
+	.byte	0x2
+	.2byte	0x352a
+	.4byte	0x9c4
+	.byte	0x1
+	.byte	0x1
+	.uleb128 0x1b
+	.4byte	.LASF3
+	.byte	0x2
+	.2byte	0x3604
+	.4byte	0x9d7
+	.byte	0x1
+	.byte	0x1
+	.uleb128 0x1e
+	.4byte	.LASF4
+	.byte	0x1
+	.byte	0x6b
+	.4byte	0x75f
+	.byte	0x1
+	.byte	0x5
+	.byte	0x3
+	.4byte	_uxCriticalNesting
+	.byte	0x0
+	.section	.debug_abbrev,info
+	.uleb128 0x1
+	.uleb128 0x11
+	.byte	0x1
+	.uleb128 0x25
+	.uleb128 0x8
+	.uleb128 0x13
+	.uleb128 0xb
+	.uleb128 0x3
+	.uleb128 0x8
+	.uleb128 0x1b
+	.uleb128 0x8
+	.uleb128 0x11
+	.uleb128 0x1
+	.uleb128 0x12
+	.uleb128 0x1
+	.uleb128 0x10
+	.uleb128 0x6
+	.byte	0x0
+	.byte	0x0
+	.uleb128 0x2
+	.uleb128 0xf
+	.byte	0x0
+	.uleb128 0xb
+	.uleb128 0xb
+	.byte	0x0
+	.byte	0x0
+	.uleb128 0x3
+	.uleb128 0x24
+	.byte	0x0
+	.uleb128 0xb
+	.uleb128 0xb
+	.uleb128 0x3e
+	.uleb128 0xb
+	.uleb128 0x3
+	.uleb128 0x8
+	.byte	0x0
+	.byte	0x0
+	.uleb128 0x4
+	.uleb128 0x16
+	.byte	0x0
+	.uleb128 0x3
+	.uleb128 0x8
+	.uleb128 0x3a
+	.uleb128 0xb
+	.uleb128 0x3b
+	.uleb128 0xb
+	.uleb128 0x49
+	.uleb128 0x13
+	.byte	0x0
+	.byte	0x0
+	.uleb128 0x5
+	.uleb128 0x13
+	.byte	0x1
+	.uleb128 0xb
+	.uleb128 0xb
+	.uleb128 0x3a
+	.uleb128 0xb
+	.uleb128 0x3b
+	.uleb128 0xb
+	.uleb128 0x1
+	.uleb128 0x13
+	.byte	0x0
+	.byte	0x0
+	.uleb128 0x6
+	.uleb128 0xd
+	.byte	0x0
+	.uleb128 0x3
+	.uleb128 0x8
+	.uleb128 0x3a
+	.uleb128 0xb
+	.uleb128 0x3b
+	.uleb128 0xb
+	.uleb128 0x49
+	.uleb128 0x13
+	.uleb128 0xb
+	.uleb128 0xb
+	.uleb128 0xd
+	.uleb128 0xb
+	.uleb128 0xc
+	.uleb128 0xb
+	.uleb128 0x38
+	.uleb128 0xa
+	.byte	0x0
+	.byte	0x0
+	.uleb128 0x7
+	.uleb128 0x17
+	.byte	0x1
+	.uleb128 0xb
+	.uleb128 0xb
+	.uleb128 0x3a
+	.uleb128 0xb
+	.uleb128 0x3b
+	.uleb128 0xb
+	.uleb128 0x1
+	.uleb128 0x13
+	.byte	0x0
+	.byte	0x0
+	.uleb128 0x8
+	.uleb128 0xd
+	.byte	0x0
+	.uleb128 0x49
+	.uleb128 0x13
+	.byte	0x0
+	.byte	0x0
+	.uleb128 0x9
+	.uleb128 0x13
+	.byte	0x1
+	.uleb128 0x3
+	.uleb128 0x8
+	.uleb128 0xb
+	.uleb128 0xb
+	.uleb128 0x3a
+	.uleb128 0xb
+	.uleb128 0x3b
+	.uleb128 0xb
+	.uleb128 0x1
+	.uleb128 0x13
+	.byte	0x0
+	.byte	0x0
+	.uleb128 0xa
+	.uleb128 0xd
+	.byte	0x0
+	.uleb128 0x49
+	.uleb128 0x13
+	.uleb128 0x38
+	.uleb128 0xa
+	.byte	0x0
+	.byte	0x0
+	.uleb128 0xb
+	.uleb128 0x13
+	.byte	0x1
+	.uleb128 0x3
+	.uleb128 0x8
+	.uleb128 0xb
+	.uleb128 0xb
+	.uleb128 0x3a
+	.uleb128 0xb
+	.uleb128 0x3b
+	.uleb128 0x5
+	.uleb128 0x1
+	.uleb128 0x13
+	.byte	0x0
+	.byte	0x0
+	.uleb128 0xc
+	.uleb128 0xd
+	.byte	0x0
+	.uleb128 0x3
+	.uleb128 0x8
+	.uleb128 0x3a
+	.uleb128 0xb
+	.uleb128 0x3b
+	.uleb128 0x5
+	.uleb128 0x49
+	.uleb128 0x13
+	.uleb128 0xb
+	.uleb128 0xb
+	.uleb128 0xd
+	.uleb128 0xb
+	.uleb128 0xc
+	.uleb128 0xb
+	.uleb128 0x38
+	.uleb128 0xa
+	.byte	0x0
+	.byte	0x0
+	.uleb128 0xd
+	.uleb128 0x16
+	.byte	0x0
+	.uleb128 0x3
+	.uleb128 0x8
+	.uleb128 0x3a
+	.uleb128 0xb
+	.uleb128 0x3b
+	.uleb128 0x5
+	.uleb128 0x49
+	.uleb128 0x13
+	.byte	0x0
+	.byte	0x0
+	.uleb128 0xe
+	.uleb128 0xf
+	.byte	0x0
+	.uleb128 0xb
+	.uleb128 0xb
+	.uleb128 0x49
+	.uleb128 0x13
+	.byte	0x0
+	.byte	0x0
+	.uleb128 0xf
+	.uleb128 0x15
+	.byte	0x1
+	.uleb128 0x27
+	.uleb128 0xc
+	.uleb128 0x1
+	.uleb128 0x13
+	.byte	0x0
+	.byte	0x0
+	.uleb128 0x10
+	.uleb128 0x5
+	.byte	0x0
+	.uleb128 0x49
+	.uleb128 0x13
+	.byte	0x0
+	.byte	0x0
+	.uleb128 0x11
+	.uleb128 0x2e
+	.byte	0x1
+	.uleb128 0x3f
+	.uleb128 0xc
+	.uleb128 0x3
+	.uleb128 0x8
+	.uleb128 0x3a
+	.uleb128 0xb
+	.uleb128 0x3b
+	.uleb128 0xb
+	.uleb128 0x27
+	.uleb128 0xc
+	.uleb128 0x49
+	.uleb128 0x13
+	.uleb128 0x11
+	.uleb128 0x1
+	.uleb128 0x12
+	.uleb128 0x1
+	.uleb128 0x40
+	.uleb128 0xa
+	.uleb128 0x1
+	.uleb128 0x13
+	.byte	0x0
+	.byte	0x0
+	.uleb128 0x12
+	.uleb128 0x5
+	.byte	0x0
+	.uleb128 0x3
+	.uleb128 0x8
+	.uleb128 0x3a
+	.uleb128 0xb
+	.uleb128 0x3b
+	.uleb128 0xb
+	.uleb128 0x49
+	.uleb128 0x13
+	.uleb128 0x2
+	.uleb128 0xa
+	.byte	0x0
+	.byte	0x0
+	.uleb128 0x13
+	.uleb128 0x34
+	.byte	0x0
+	.uleb128 0x3
+	.uleb128 0x8
+	.uleb128 0x3a
+	.uleb128 0xb
+	.uleb128 0x3b
+	.uleb128 0xb
+	.uleb128 0x49
+	.uleb128 0x13
+	.uleb128 0x2
+	.uleb128 0xa
+	.byte	0x0
+	.byte	0x0
+	.uleb128 0x14
+	.uleb128 0x35
+	.byte	0x0
+	.uleb128 0x49
+	.uleb128 0x13
+	.byte	0x0
+	.byte	0x0
+	.uleb128 0x15
+	.uleb128 0x1
+	.byte	0x1
+	.uleb128 0x49
+	.uleb128 0x13
+	.uleb128 0x1
+	.uleb128 0x13
+	.byte	0x0
+	.byte	0x0
+	.uleb128 0x16
+	.uleb128 0x21
+	.byte	0x0
+	.uleb128 0x49
+	.uleb128 0x13
+	.uleb128 0x2f
+	.uleb128 0xb
+	.byte	0x0
+	.byte	0x0
+	.uleb128 0x17
+	.uleb128 0x26
+	.byte	0x0
+	.uleb128 0x49
+	.uleb128 0x13
+	.byte	0x0
+	.byte	0x0
+	.uleb128 0x18
+	.uleb128 0x2e
+	.byte	0x0
+	.uleb128 0x3f
+	.uleb128 0xc
+	.uleb128 0x3
+	.uleb128 0x8
+	.uleb128 0x3a
+	.uleb128 0xb
+	.uleb128 0x3b
+	.uleb128 0x5
+	.uleb128 0x27
+	.uleb128 0xc
+	.uleb128 0x49
+	.uleb128 0x13
+	.uleb128 0x11
+	.uleb128 0x1
+	.uleb128 0x12
+	.uleb128 0x1
+	.uleb128 0x40
+	.uleb128 0xa
+	.byte	0x0
+	.byte	0x0
+	.uleb128 0x19
+	.uleb128 0x2e
+	.byte	0x0
+	.uleb128 0x3f
+	.uleb128 0xc
+	.uleb128 0x3
+	.uleb128 0x8
+	.uleb128 0x3a
+	.uleb128 0xb
+	.uleb128 0x3b
+	.uleb128 0x5
+	.uleb128 0x27
+	.uleb128 0xc
+	.uleb128 0x11
+	.uleb128 0x1
+	.uleb128 0x12
+	.uleb128 0x1
+	.uleb128 0x40
+	.uleb128 0xa
+	.byte	0x0
+	.byte	0x0
+	.uleb128 0x1a
+	.uleb128 0x34
+	.byte	0x0
+	.uleb128 0x3
+	.uleb128 0x8
+	.uleb128 0x3a
+	.uleb128 0xb
+	.uleb128 0x3b
+	.uleb128 0xb
+	.uleb128 0x49
+	.uleb128 0x13
+	.uleb128 0x3f
+	.uleb128 0xc
+	.uleb128 0x3c
+	.uleb128 0xc
+	.byte	0x0
+	.byte	0x0
+	.uleb128 0x1b
+	.uleb128 0x34
+	.byte	0x0
+	.uleb128 0x3
+	.uleb128 0xe
+	.uleb128 0x3a
+	.uleb128 0xb
+	.uleb128 0x3b
+	.uleb128 0x5
+	.uleb128 0x49
+	.uleb128 0x13
+	.uleb128 0x3f
+	.uleb128 0xc
+	.uleb128 0x3c
+	.uleb128 0xc
+	.byte	0x0
+	.byte	0x0
+	.uleb128 0x1c
+	.uleb128 0x34
+	.byte	0x0
+	.uleb128 0x3
+	.uleb128 0x8
+	.uleb128 0x3a
+	.uleb128 0xb
+	.uleb128 0x3b
+	.uleb128 0x5
+	.uleb128 0x49
+	.uleb128 0x13
+	.uleb128 0x3f
+	.uleb128 0xc
+	.uleb128 0x3c
+	.uleb128 0xc
+	.byte	0x0
+	.byte	0x0
+	.uleb128 0x1d
+	.uleb128 0x34
+	.byte	0x0
+	.uleb128 0x3
+	.uleb128 0xe
+	.uleb128 0x3a
+	.uleb128 0xb
+	.uleb128 0x3b
+	.uleb128 0xb
+	.uleb128 0x49
+	.uleb128 0x13
+	.uleb128 0x3f
+	.uleb128 0xc
+	.uleb128 0x3c
+	.uleb128 0xc
+	.byte	0x0
+	.byte	0x0
+	.uleb128 0x1e
+	.uleb128 0x34
+	.byte	0x0
+	.uleb128 0x3
+	.uleb128 0xe
+	.uleb128 0x3a
+	.uleb128 0xb
+	.uleb128 0x3b
+	.uleb128 0xb
+	.uleb128 0x49
+	.uleb128 0x13
+	.uleb128 0x3f
+	.uleb128 0xc
+	.uleb128 0x2
+	.uleb128 0xa
+	.byte	0x0
+	.byte	0x0
+	.byte	0x0
+	.section	.debug_pubnames,info
+	.4byte	0xe0
+	.2byte	0x2
+	.4byte	.Ldebug_info0
+	.4byte	0xa91
+	.4byte	0x778
+	.asciz	"pxPortInitialiseStack"
+	.4byte	0x834
+	.asciz	"xPortStartScheduler"
+	.4byte	0x85c
+	.asciz	"vPortEndScheduler"
+	.4byte	0x87e
+	.asciz	"Config_T1"
+	.4byte	0x898
+	.asciz	"vApplicationSetupTickTimerInterrupt"
+	.4byte	0x8cc
+	.asciz	"vPortEnterCritical"
+	.4byte	0x8ef
+	.asciz	"vPortExitCritical"
+	.4byte	0x911
+	.asciz	"_T1Interrupt"
+	.4byte	0xa7e
+	.asciz	"uxCriticalNesting"
+	.4byte	0x0
+	.section	.debug_pubtypes,info
+	.4byte	0xec
+	.2byte	0x2
+	.4byte	.Ldebug_info0
+	.4byte	0xa91
+	.4byte	0x14a
+	.asciz	"uint16_t"
+	.4byte	0x2aa
+	.asciz	"tagSRBITS"
+	.4byte	0x2c5
+	.asciz	"SRBITS"
+	.4byte	0x2d3
+	.asciz	"tagT1CONBITS"
+	.4byte	0x3ae
+	.asciz	"T1CONBITS"
+	.4byte	0x3c0
+	.asciz	"tagIFS0BITS"
+	.4byte	0x512
+	.asciz	"IFS0BITS"
+	.4byte	0x523
+	.asciz	"tagIEC0BITS"
+	.4byte	0x675
+	.asciz	"IEC0BITS"
+	.4byte	0x686
+	.asciz	"tagIPC0BITS"
+	.4byte	0x6ec
+	.asciz	"IPC0BITS"
+	.4byte	0x705
+	.asciz	"TaskFunction_t"
+	.4byte	0x72d
+	.asciz	"StackType_t"
+	.4byte	0x740
+	.asciz	"BaseType_t"
+	.4byte	0x75f
+	.asciz	"UBaseType_t"
+	.4byte	0x0
+	.section	.debug_aranges,info
+	.4byte	0x14
+	.2byte	0x2
+	.4byte	.Ldebug_info0
+	.byte	0x4
+	.byte	0x0
+	.2byte	0x0
+	.2byte	0x0
+	.4byte	0x0
+	.4byte	0x0
+	.section	.debug_str,info
+.LASF3:
+	.asciz	"IPC0bits"
+.LASF0:
+	.asciz	"T1CONbits"
+.LASF1:
+	.asciz	"IFS0bits"
+.LASF4:
+	.asciz	"uxCriticalNesting"
+.LASF2:
+	.asciz	"IEC0bits"
+	.section	.text,code
+
+
+
+	.section __c30_info, info, bss
+__large_data_scalar:
+
+	.section __c30_signature, info, data
+	.word 0x0001
+	.word 0x0000
+	.word 0x0000
+
+; MCHP configuration words
+
+	.set ___PA___,0
+	.end

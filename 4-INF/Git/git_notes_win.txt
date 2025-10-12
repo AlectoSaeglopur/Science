@@ -1,0 +1,865 @@
+
+>> 1. INSTALLATION <<
+
+§ Installation procedure (tested on Windows 10 OS):
+- download and launch installer from Git website (free and open-source);
+- set "C:\Program Files\Git" as installation path;
+- tick "Open Git Bash here" and untick "Open Git GUI here" within "Windows Explorer integration";
+- select "Use Visual Studio Code as Git's default editor";
+- select "Let Git decide" about default branch naming;
+- select "Git from command line and also from 3rd-party software";
+- select "Use bundled OpenSSH";
+- select "Use the OpenSSL library";
+- select "Checkout Windows-style, commit Unix-style line endings";
+- select "Use MinTTY";
+- select "Fast-forward or merge" as pull-command behavior;
+- select "Git Credential Manager";
+- tick "Enable file system caching";
+- skip the "Experimental options" window and start the installation.
+
+------------------------------------------------------------
+
+>> 2. SETUP <<
+
+§ User's name and email configuration:
+- to configure Git username >> "git config --global user.name "<name>"" (e.g. Filippo Valmori);
+- to configure Git email >> "git config --global user.email "<email>"" (e.g. filippo.valmori@gmail.com);
+- NB #1: for the last x2 commands, "--system" or "--local" could be used in place of "--global" to (however that's in general not recommended unusual, see Coursera's training for more details);
+- to readback set user's name and email >> "git config user.name" and "git config user.email" (or all at once via "git config [--global] --list");
+- to avoid line-ending issues among team members working with different OSs and automatically convert 'CRLF' (typical of Windows) line-endings into 'LF' (typical of Linux and macOS) when adding a file to the index (and vice versa when it checks out code onto your filesystem) >> "git config --global core.autocrlf true" (in particular, when asserted on Windows machines, this converts 'LF' endings into 'CRLF' when you check out code)
+- NB #2: 'CR' = '\r' = "Carriage Return" character | 'LF' = '\n' = "Line Feed" character.
+
+§ SSH key generation for encrypting and authenticating communication from/to server (assuming ED25519 algorithm):
+- open Git bash (anywhere);
+- type "ssh-keygen -t ed25519 -C "<email>"";
+- empty-ENTER until completion;
+- check public (.pub) and private keys have been successfully created in the specified (hidden) folder ".ssh" (e.g. "C:\Users\Filippo\.ssh\");
+- from internet browser, go to "github website > profile icon > settings/manage-account > ssh keys" and upload the authentication public-key just created (simply drag-and-drop it);
+- as a confirmation, type on bash "git gui" to open Git GUI and here go to "help > show ssh key" and verify the key has been successfully loaded.
+- NB: setting up the SSH key is helpful because it allows to automatically authenticate yourself when accessing the remote server, thus without the need of supplying your username and password at each visit. For further details see here "https://confluence.atlassian.com/bitbucketserverkb/ssh-rsa-key-rejected-with-message-no-mutual-signature-algorithm-1026057701.html".
+
+------------------------------------------------------------
+
+>> 3. LOCATIONS & SYNTAX <<
+
+§ Locally on each developer's PC the so-called "project directory" folder contains:
+- "working tree" (WT), where the actual project files and directories (relative to a single commit at each time) are placed and can be edited;
+- "staging area" (SA, sometimes called also "index"), where the file planned to be part of the next commit are stored (or "staged");
+- "local repository" (LR), storing all the commits of the project (thus, representing its versioning history).
+
+§ Note that locally SA and LR are located inside the (hidden) sub-directory ".git". Thus, removing this folder means removing all the project version history locally.
+
+§ The "remote repository" (RR), unlike the other x3 mentioned above, is located remotely in a single data-center/cloud and represents the common interaction point among all developers (thus it identifies the official state of the project at any time). When LR and RR are synchronized, they contain exactly the same commits.
+
+§ The general syntax for commands is "git command [--flags] [arguments]" or, more in detail, "git command (-f|--flag) [<id>] [<paths> ...]", where:
+- '|' = alternative;
+- '[]' = optional values;
+- '-' or '--' = command flag or option;
+- '<>' = required value (aka placeholder);
+- '()' = grouping (for better clarity and disambiguation);
+- '...' = multiple occurrences possible.
+
+------------------------------------------------------------
+
+>> 4. CREATE NEW LOCAL REPOSITORY <<
+
+§ If the repository does not exist remotely on GitHub website yet:
+- create a folder where to place all repositories (e.g. "repos_folder");
+- move inside the folder and create an empty sub-folder for the new project to be created (e.g. "proj_xyz");
+- move inside the sub-folder, open a bash and initialize the LR >> "git init";
+- verify the ".git/" hidden folder has been successfully >> "ls -a";
+- now work on the repository by adding, modifying and/or removing files;
+- NB #1: for new repositories it is good practice to add a "README.md" file to project main path (if not existing yet).
+
+------------------------------------------------------------
+
+>> 5. COMMIT TO LOCAL REPOSITORY <<
+
+§ Useful commands for committing:
+- to check if there are files/directories modified or untracked in respect of the last commit >> "git status [-s]";
+- to add desired untracked or modified files/directories (and in turn all files inside the latter) to SA >> "git add <files-or-directories>;
+- alternatively, to add all untracked, modified and deleted files/directories to SA without specifying them one by one >> "git add --all|-A";
+- to move all staged files/directories from SA to LR (i.e. adding a new snapshot/node representing the current state of the project to the version history) >> "git commit -m "<comment>"";
+- to verify WT and SA have been cleaned of all committed files/directories >> "git status";
+- finally check the LR commit history of the current branch via "git log";
+- NB #1: to delete a current branch commit in LR >> "git reset --hard <commit_id>" (or "git reset --hard HEAD~X" to cancel last X commits, assuming HEAD is pointing to latest commit of the desired local branch);
+- NB #2: to examine changes more in detail and select one by one the files to stage and commit use Git GUI.
+
+§ Not all modified and untracked files in the WT have to be staged and then part of the next commit. Typical examples are the .o, .map, .bin, .srec or .exe files generated after building, since only .c and .h source files are actually included in the versioning (assuming HEAD is pointing to latest commit of the desired local branch).
+
+------------------------------------------------------------
+
+>> 6. PUSH TO REMOTE REPOSITORY <<
+
+§ In case LR exists (see Section #4 and #5) and RR does not yet:
+- open an internet browser and create a new empty repository on GitHub website with the same name of that in your LR (e.g. "proj_xyz");
+- open bash inside LR and link it to RR through its URL address (retrievable at "github website > prj_xyz > code > HTTPS/SSH") >> "git remote add <name> <url>" (e.g. <name> = 'origin' or 'proj_xyz', and <url> = "https://github.com/AlectoSaeglopur/proj_xyz" or "git@github.com:AlectoSaeglopur/proj_xyz.git");
+- NB#1: using SSH addresses is always recommended if SSH key has been already generated and linked for the user (see Section #2);
+- initialize RR according to current LR state >> "git push -u|--set-upstream <rr_name> <branch>" (e.g. "git push -u origin master", or more specifically "git push --set-upstream proj_xyz master").
+
+§ In case RR already exists and LR does not yet:
+- clone RR to LR >> "git clone <url>" (as already mentioned, SSH addresses are recommended, thus use HTTPS only if SSH does not work);
+- now work on the repository by adding, modifying and/or removing files;
+- commit desired changes to LR (see Section #5);
+- push current LR state to RR >> "git push".
+
+§ To display info about the RR associated to current LR use "git remote -v|--verbose";
+
+§ To retrieve GitHub or BitBucket URL associated to RR use "git config --get remote.origin.url".
+
+------------------------------------------------------------
+
+>> 7. OBJECTS & IDS <<
+
+§ Git provides x4 main types of so-called "objects":
+- commit -> representing a snapshot of the repository at a particular point in time;
+- annotated tag -> representing a permanent reference to a commit (typically used for software releases);
+- tree -> used to create the hierarchy between files and directories within a repository;
+- blob -> where the actual content of project files is stored.
+Typically the user has to care only about commits and annotated tags, whereas trees and blobs are handled internally and hiddenly by Git itself.
+
+§ The specific name of a Git object is called "ID" (aka "hash" or "checksum"), consisting of a 40-character hexadecimal string generated through the SHA-1 encryption algorithm (e.g. the IDs of all commits related to a branch can be seen via "git log"). However, IDs are often shortened to the first x7 characters to make their visualization more user-friendly (e.g. as they are shown via "git log --oneline").
+
+§ For each commit Git automatically create and associates a unique ID (generated through an avalanche principle part of the SHA-1, i.e. producing massive differences on the hash value even for minimal changes on repository files), so to guarantee consistency-check.
+
+------------------------------------------------------------
+
+>> 8. REFERENCES & TAGS <<
+
+§ A commit can be associated with a "reference", i.e. a user-friendly name (e.g. 'HEAD' or 'master') pointing to a commit hash (e.g. '64a0c2b...') or another reference (aka "symbolic reference" in this latter case). Therefore, references can be used instead of hashes for simplicity's sake.
+
+§ Each branch is assigned with a so-called "branch-label", a reference with the same name of the branch (e.g. 'develop' or 'master') pointing always to the most recent commit of that branch (aka "tip of the branch"). Note that 'master' is the default name of the main branch in every repository (thus also the 'master'-reference does exist for any repository).
+
+§ All references are automatically stored and updated within ".git\refs\heads\" and they are nothing but files named after the corresponding local branch and containing inside their current local hash/commit value. The only exception is 'HEAD', which is kept within ".git\".
+
+§ The 'HEAD'-reference points to the branch-commit pair currently present in the WT (thus, it can exist only one 'HEAD' per repository). By default it is usually equal to the "label branch" (e.g. 'master' or 'develop'), but unlike the latter this can be also moved back to previous commits of the branch using the "git checkout <commit-id>". For example, assuming to be in the 'master' branch, if using "git log --oneline" returns that 'HEAD' points to 'master' (i.e. 'HEAD->master'), then executing "git checkout HEAD~" (equivalent to "git checkout <previous_commit_id>") moves 'HEAD' one commit backward at a time and updates the WT accordingly (thus now 'master' becomes one commit ahead of original 'HEAD'). Executing now "git checkout master" resets 'HEAD' equal to 'master' (i.e. to the latest commit of the branch).
+
+§ The '~' and '^' characters can be used to refer to previous commits. In particular, '~' allows to refer to single-parent commits, whereas '^' to multiple-parent commits in a merge-commit (i.e. in case of merge-commits). For example:
+- to show latest x4 commits of current branch (e.g. 'develop') >> "git log --online -4";
+- to print detailed info about last commit (assuming 'HEAD->master') >> "git show HEAD" (expected to return the same commit ID shown as 1st entry by the aforementioned "git log" command);
+- to print detailed info about second-last commit >> "git show HEAD~1" or "git show HEAD~" (expected to return the same commit shown as 2nd entry by the aforementioned "git log" command);
+- to print detailed info about third-last commit >> "git show HEAD~2" or "git show HEAD~~" (expected to return the same commit shown as 3rd entry by the aforementioned "git log" command);
+- ...
+
+§ "Tags" are references attached to specific commits, acting as a sort of user-friendly labels for these commits. Thus, tags can be used in place of branch-labels or IDs for Git commands (verifiable "git show <tag_name>"). There are x2 types of tags:
+- 'lightweight', a simple reference to the commit (just like branch-labels or 'HEAD') with no additional information;
+- 'annotated', a full object referencing the commit (including tag's author, date, message and commit ID), which can be optionally even signed and verified via GPG (aka "GNU Privacy Guard"), and typically used for code-releases.
+
+§ Useful commands for tags:
+- to create a new 'lightweight tag' >> "git tag <tag_name> [<commit_id>]" (e.g. "git tag v.3.1.8");
+- to create a new 'annotated tag' >> "git tag -a [-m "<message>" | -F <file>] <tag_name> [<commit_id>]" (e.g. "git tag -a -m "release for EMC tests" v.3.1.8" or "git tag -a -F my_message.txt v.3.1.8 4318bd7");
+- to check the tag has been successfully associated to the desired commit >> "git log --oneline --graph"; 
+- to delete a tag locally >> "git tag -d <tag_name>" (e.g. "git tag -d v.1.3.8");
+- to delete a tag remotely >> "git push <remote> -d <tag_name>" (e.g. "git push origin -d v.1.3.8");
+- NB: if not specified, <commit_id> is always linked by default to 'HEAD' for all tag-commands;
+- to check details of the created tag >> "git show <tag_name>";
+- to show all repository tags created >> "git tag".
+
+§ Keep in mind the "git push" command does not automatically transfer tags to RR:
+- to transfer a single tag to RR >> "git push <remote> <tag_name>" (e.g. "git commit origin v.3.1.8");
+- to transfer all of your tags to RR >> "git push <remote> --tags" [NOT RECOMMENDED];
+- note unfortunately tags are not show in GitHub network-graph, but can be displayed by clicking the dedicated button on the main page of the project (from here also formal releases can be created, giving the chance to add the corresponding binaries as well).
+
+------------------------------------------------------------
+
+>> 9. IGNORE <<
+
+§ The purpose of the ".gitignore" file is to prevent specific files within the Git repository from being part of the versioning. In particular, to keep some WT files/directories out of Git versioning since the beginning of the project without removing them locally from the WT (e.g. build files generated after compilation, that usually are not versioned), add them as new lines to the ".gitignore" file present in the main page of the WT (e.g. "build/" or "source/test.log").
+
+§ It is possible to create additional .gitignore files inside project sub-folders to simplify the handling of the files path to be ignored. For example, to exclude from versioning the file "source/hal/adc.h" you can either add the line "source/hal/adc.h" within the main .gitignore file of the project or add the line "adc.h" within the additional .gitignore file created inside "source/hal/".
+
+§ To remove from versioning some files or directories which were already pushed to RR during previous commits (but still keeping them locally), remember it is not enough to add them to the ".gitignore" file, since, even though you stop pushing them in future commits, they still remain stored in the RR with their previous content. Thus, they shall be removed from RR first. Follow the overall procedure hereafter:
+- be sure your LR branch is up-to-date with RR, there's nothing to commit, and the working tree is clean >> "git fetch && git status";
+- add files or directories to be excluded from versioning as new entries inside ".gitignore" file;
+- remove files or directories to be excluded from versioning from RR >> "git rm --cached <file>" or "git rm -r --cached <directory>" (e.g. "git rm --cached source/xyz.c" or "git rm -r --cached bin/");
+- NB #1: the previous command can be alternatively executed over the whole LR via "git rm -r cached ." [NOT RECOMMENDED, since it may create issues in case the project contains submodules];
+- stage changes (i.e. files or directories excluded from versioning according to updated ".gitignore") >> "git add --all" (or more specifically "git add <files-or-directories>");
+- commit changes >> "git commit -m "apply .gitignore updates"";
+- push changes to RR >> "git push";
+- open RR on GitHub website and verify the specified files/directories have been removed from the project;
+- as a check, modify within WT a file just excluded from versioning and then verify via "git status" that it is not reported anymore as 'modified'].
+
+§ The "--cached" option specifies the removal should happen only on the staging index, leaving WT files untouched. On the other hand, executing "git rm <file>" without the "--cached" option physically deletes the files from WT and automatically stages the change (i.e. it is equivalent to delete the file manually and then execute "git add <file>").
+
+thus operates on the current branch only (the removal event is only applied to the working directory and staging index trees, whereas the file removal is not persisted to the repository history until a new commit is created).
+
+§ Instead, if some project files or directories are no more needed and thus can be completely deleted both locally and remotely, the procedure is easier and similar to usual commits:
+- delete files or directories (i.e. move to recycle bin);
+- stage changes >> "git add <files-or-directories>";
+- commit changes >> "git commit -m "files removed"";
+- push changes to RR >> "git push".
+
+§ To create exceptions for specific ".gitignore" entries use the '!' character. For example, adding the following x2 lines inside the ".gitignore" file cause all '.cpp' files within the repository to be excluded from versioning except for 'src/xyz.cpp':
+  *.cpp
+  !src/xyz.cpp
+
+------------------------------------------------------------
+
+>> 10. BRANCHES <<
+
+§ Every commit belongs to a specific branch (Git's default one is named 'master'), which contains the history of all commits related to that branch. Branches are created by reference and they are essential useful for code experimentation, testing, development within a team (since they allow concurrent and independent work on the same project without mutual interference), and for supporting multiple project-versions (in case of need for customization between different applications or clients).
+
+§ Branches can be of x2 types:
+- "long-lived" (aka "base"), related to stable and official versions of the project over time (such as 'master' or 'develop');
+- "short-lived" (aka "topic"), related to tickets that shortly merge back to a 'long-lived' branch (such as 'bugfix', 'hotfix' or 'feature').
+
+§ Useful commands for branches:
+- to show all local branches of the project >> "git branch";
+- NB #1: among the results shown by executing "git branch", the branch marked with the '*' character represents the one currently pointed by 'HEAD', i.e. the one present in the WT at that time;
+- to create a new branch locally >> "git branch <branch_name>";
+- NB #2: before creating a new branch (e.g. 'bugfix_startup_327') be sure to checkout to the desired source branch (e.g. 'develop');
+- to push a new branch just created in LR to RR >> "git push -u origin <branch_name>" [NB: '-u' = '--set-upstream'];
+- NB #3: new branches can be also created on RR first (go to "github website > PROJECT > view all branches > new branch" and select the source branch), then locally use "git fetch" to check and retrieve new branches from RR (now by executing "git branch" it can be verified the new branch is listed locally as well);
+- NB #4: a new branch keeps inside also the whole previous history of its source branch (easily verifiable via "git log").
+
+§ The "checkout" command can be used to:
+- switch 'HEAD' from the current branch-commit pair to either the tip of another branch-label or another commit id of the same branch-label >> "git checkout <branch>" or "git checkout <commit_id>";
+- update the WT with files and directories from the checked out branch or commit;
+- be allowed to commit for that branch locally and remotely (i.e. to both LR and RR);
+- NB #5: the commands "git branch <new_branch> && git checkout <new_branch>" can be combined into a single one (assuming <new_branch> does not exist yet locally) >> "git checkout -b <new_branch>";
+- NB #6: use the shortcut command "git checkout -" to automatically move back to the last checked out local branch (with no need to type again its full name);
+- NB #7: use "git checkout -f <branch>" to checkout to another branch discarding all unstanged WT changes.
+
+§ Whenever 'HEAD' within the current branch does not point to its branch-label (i.e. tip of the branch) but to one of its previous commits, that causes the so-called "detached HEAD" situation. Keep in mind if you want to work restarting from a previous commit (e.g. 'HEAD~') you shall first create a dedicated branch and checkout to that, otherwise it would create a "HEAD-detached conflict".
+
+§ Use "git branch -d <branch_name>" to locally delete a branch. Keep in mind deleting a branch actually means deleting its branch-label. Moreover, note the command fails if the branch to be deleted is the one currently pointed by 'HEAD' (thus checkout to another first) or is "dangling" (i.e. it has commits which have not been merged back yet to any 'long-lived' branch). To solve the latter, you can decide to either merge it back or force its deletion via "git branch -D <branch_name>". To revert an accidental branch deletion use "git reflog" (showing LR list of recent HEAD commits) to read the commit-ID of the deleted dangling branch to be restored and then use "git checkout -b <branch_name> <commit_id>". Remember that Git periodically checks in background withing the project the presence of dangling commits (i.e. commits not linked to a branch anymore, since the latter has been deleted) and delete (aka "garbage collect") them automatically. Finally, to delete the branch also remotely on RR use "git push origin -d|--delete <branch_name>".
+
+------------------------------------------------------------
+
+>> 11. MERGING <<
+
+§ Merging allows to combine the work of independent branches (usually from a 'short-lived' branch into a 'long-lived' one). There exist x4 types of merging:
+- "fast-forward";
+- "merge commit";
+- "squash merge";
+- "rebase merge".
+
+§ "Fast-forward" (FF) moves directly the source branch-label to the tip of the destination branch without causing conflicts (therefore, it is possible only if no overlapping commits or unstaged changes have been added to the destination branch in the meanwhile). In this case, after merging both branches contain exactly the same commits, thus the destination branch inherits all the source branch commits (even in case later the source branch gets deleted) and no new commits are created. With FF merging the resulting commit history (aka 'commit graph') is linear, namely no commits have multiple parents (verifiable visually via "git log --oneline --graph"). Hereafter the procedure to perform an FF merging:
+- commit and push the final changes on the destination branch (aka "active branch");
+- switch to the source one (aka "passive branch") and pull latest updates (this is always a good practice, even if nothing is expected to have changed) >> "git checkout <source_branch> && git pull";
+- checkout back to destination branch (i.e. where merging process is going to be applied);
+- merge source branch into destination branch >> "git merge <source_branch>";
+- NB #1: whenever using the command "merge", Git specifies the type of merging is trying to execute (e.g. by printing 'Fast-forward' on shell);
+- NB #2: FF is always the default type of merging attempted by Git at first;
+- verify your destination branch is now marked as 'ahead of origin by 1 commit' and push merge-changes to RR >> "git status && git push";
+- check the source branch commits have been added to the destination branch, HEAD points now to both branches, and commit graph is linear >> "git log --oneline --graph"; 
+- if not needed anymore, delete the merged source branch both locally and remotely (see Section #10) - this is not mandatory, but recommended to save space on both disk and GitHub and keep project versioning cleaner;
+- NB #3: a merged source branch is never deleted automatically by Git, it has to be done explicitly by the user via command line or GitHub website.
+
+§ Commit graph example for FF:
+A   [destination]
+  \_ B -- C   [source]
+=> FAST-FORWARD =>
+A -- B -- C   [destination = source]
+
+§ "Merge-commit" (MC) combines the commits at the tips of the two branches to be merged and saves the result into a new commit. A "merge-commit" has always multiple parents, since represents a combination of both branches (and so generating a non-linear commit graph, verifiable via "git log --oneline --graph"). Moreover, MC may cause conflicts if the two branches end up modifying the very same files of the project. The commands to perform an MC merge are the very same already mentioned for FF, with the only difference (assuming, for the moment, that no conflicts occur) that now a new commit is created as a result of the merging process, generating also a default commit message (modifiable if desired) explaining the specific merge details. Finally, remember it is possible to create an MC even for simpler FF cases by using "git merge --no-ff <source_branch>". This way, the merge-commit will keep track also of the source branch existence. This solution generates exactly the same project files as FF would, the only difference regards the project history information. In particular, MC allows a more accurate history tracking (since source branches are not concealed), whereas FF can help to keep the history tracking cleaner. So usually it is a software team decision which policy to adopt.
+
+§ Commit graph example for MC (where commit 'M' contains info from 'B' and 'C' as well and these are included within destination branch history):
+A -- D -- E   [destination]
+  \_ B -- C   [source]
+=> MERGE-COMMIT =>
+A -- D -- E -- M   [destination]
+  \_ B -- C _/   [source]
+
+§ "Squash-merge" (SM) merges the source branch tip into the destination branch one (thus, conflict may arise in this case too). The content of the WT after SM is exactly the same as for MC, the only difference regards the final destination branch commit history. In fact, in this case the destination branch discards the source branch history after merging and considers the new commit as a single-parent one. This can help keeping the commit history cleaner, but also means losing detailed tracking information about the destination branch development. Note SM is a form of 'history-rewriting'. Hereafter the procedure for SM:
+- follow the same preliminary steps already described for FF;
+- checkout to destination branch >> "git checkout <destination_branch>";
+- apply SM >> "git merge --squash <source_branch>";
+- commit (deciding also whether to accept or modify the default SM message prompted).
+
+§ Commit graph example for SM (where commit 'S' contains info from 'B' and 'C' as well, but these are not included within destination branch history):
+A -- D --E   [destination]
+ \_ B -- C   [source]
+=> SQUASH =>
+A -- C -- E -- S   [destination]
+ \_ B -- C   [source]
+
+§ "Rebase-merge" is treated in Section #15.
+
+§ In case of long-running topic-branches, it is always a good practice to periodically merge back to the related base-branches in order not to stray too much from development progression of the latter and avoid a potentially large number of conflicts and operation mismatches.
+
+§ Practical case where base-branch (e.g. "develop" acting as source branch) needs to be merged into a completed topic-branch (e.g. "feature_423_bootloader" acting as destination branch) to solve conflicts locally in advance in sight of PR opening:
+- work on topic-branch, then commit and push final changes;
+- checkout to base-branch and pull latest state from RR >> "git checkout <base_branch> && git pull";
+- move back to topic-branch >> "git checkout <topic_branch>";
+- apply conditional merge (i.e. forcing MC without automatic commit) >> "git merge --no-commit --no-ff <base_branch>";
+- solve conflicts, if any (see Section #12);
+- update submodules (only in case any reference has been changed within base-branch) >> "git submodule update --recursive";
+- NB #1: avoid executing the previous command for submodules just updated within the topic-branch (if any, or alternatively remember to execute an additional git pull on these submodules), since topic-branch reference is supposed to be the most recent (otherwise it would mean to revert part of the topic-branch work);
+- open Git GUI (and verify that merged files have been already staged but not committed yet), then stage, commit and push all merge changes;
+- NB #2: to revert the whole merge process (in case of any error) >> "git merge --abort".
+
+------------------------------------------------------------
+
+>> 12. CONFLICTS <<
+
+§ Conflicts arise when trying to merge branches that have modified the same sections (aka "hunks") of the same files. So, in this case the user is asked to make a decision on what to keep exactly. Note that no conflicts arise if changes have been made on separate files or even on separate hunks of the same files, since Git usually manages to resolve them autonomously.
+
+§ Procedure to resolve conflicts:
+- after merging source branch into destination one via "git merge" command, if conflicts have been detected Git shows a message reporting all the project files inside which there are conflicts that cannot be automatically resolved (e.g. 'CONFLICT: Merge conflict in file xyz.c'), and modifies the content of these files in the WT to highlight the conflicting sections (see below);
+- by checking now the current state of LR branch via "git status" Git should answer 'You have unmerged paths' (giving you also the chance to abort the merge attempt via "git merge --abort", which restores the WT state to the latest LR destination branch commit);
+- to manually resolve the conflicts open corresponding files one by one with your editor (e.g. Visual Studio Code) and solve them by deciding which branch version to keep for each unmerged section, then save and close;
+- stage and commit the fixed files (e.g. via Git GUI);
+- by checking now the current state of LR branch via "git status" Git should answer that WT is clean and LR ahead of origin by 2 commits;
+- push changes to RR;
+- check via "git log --oneline --graph" and in GitHub's 'Network graph' the merge has been executed successfully;
+- optionally delete merged source branch (see Section #10 and #11);
+
+§ Git marks files where conflicts occurred while merging as follows:
+<<<<<<< 
+  ... section #1 ... -> destination branch / HEAD
+=======              -> conflict divider
+  ... section #2 ... -> source branch
+>>>>>>>
+
+§ To check which project files contain conflicts to be solved after a merge use "git diff --check" (if none or after solving all of them, the command simply returns no message). Plus, they are labeled as "unmerged" as a result of "git status". Another way is to simply search for the string "<<<<<<< HEAD" identifying any pending conflict throughout the project. Note conflicts can arise also due to "git stash pop|apply" commands (see Section #19); in this case look for the string ">>>>>>> Stashed changes" instead.
+
+------------------------------------------------------------
+
+>> 13. TRACKING-BRANCHES <<
+
+§ "Tracking-branches" (TB) are local branches representing remote branches. They are named "<remote>/<branch>" (e.g. "origin/master", where 'origin' is a shortcut for remote repository URL/SSH address). Just after cloning a repository, the remote 'master' branch on GitHub and the local TB 'origin/master' are synchronized (i.e. containing the very same commits). However, remember TBs shall be then updated explicitly by the user to keep the synchronization. For instance, if after cloning the repository another user pushes a new commit on the same branch, RR becomes 1 commit ahead of your LR (aka "decoupled"), but you cannot know this locally (e.g. via "git status") until you execute a 'fetch' or 'pull' command, since your 'origin/master' TB still points to the previous commit. The opposite example is when you create a new commit locally which has not been pushed yet to RR, where executing "git status" returns 'Your branch is ahead of 'origin/master' by 1 commit'.
+
+§ By default the command "git branch" shows only the LR branches. Use "git branch --all" to show TBs as well, which are all unique branches stored within 
+".git/refs/remotes/origin/" except for 'HEAD' (by default 'remotes/origin/HEAD -> origin/master'). The latter is actually a symbolic reference specifying the TB related to the currently checked-out branch and allowing to type only '<remote>' instead of the whole '<remote>/<branch>' in Git commands (e.g. 'origin' instead of 'origin/master').
+
+§ Useful commands related to TBs:
+- to show commit history of a remote branch (again, tracked only indirectly via the corresponding tracking-branch) >> "git log origin/<branch> [--oneline]" (equivalent to simply "git log origin [--oneline]" if <branch>, for instance 'master', is set as default remote TB);
+- to change locally the default remote tracking-branch (e.g. from 'master' to 'develop', since that is usually the one where the bulk of the work is done by the team) >> "git remote set-head <remote> <branch>" (e.g. "git remote set-head origin develop", so from now on the "git log origin" command will refer to 'develop' commits and "git branch --all" will show 'remotes/origin/HEAD -> origin/develop').
+
+§ The initial default TB (e.g. corresponding to the default branch when cloning the project) can be changed for all users through "github website > settings > general > default branch". Note this is always set by default to 'master' for any new repository.
+
+§ As already mentioned above, the "git status" and "git log --oneline --graph --all" commands include info about TBs status and inform you if the currently checked out local branch and the corresponding TB are out of sync or not (e.g. 'Your branch is up-to-date with origin/master').
+
+------------------------------------------------------------
+
+>> 14. FETCH, PULL & PUSH  <<
+
+§ Most Git commands interacts with LR only, but there are also x4 main "network commands" in charge of communicating with the RR:
+- "clone" >> to copy a remote repository locally;
+- "fetch" >> to retrieve new objects and references from RR to LR;
+- "pull" >> to fetch and merge commits locally;
+- "push" >> to add new object and reference from LR to RR.
+
+§ The "git fetch" command allows to update local tracking-branches with info from RR without merging the changes immediately into WT (so WT is never modified as a result of a "fetch" command), thus does not affect you LR labels and just makes the user aware of the latest RR state (see Section #13). In case LR is already up-to-date with RR, no info is displayed on shell after executing the command. Plus, executing "git status" before and after "git fetch" allows to understand if and how LR and RR are out of sync (giving also helpful suggestions, e.g. if branch can be fast-forwarded or not in case RR is ahead by some commits). This command is also essential to get aware of and retrieve info about new branches created remotely from scratch by any user or pushed remotely by other users.
+
+§ The "git pull" command combines "git fetch" and "git merge FETCH_HEAD". If any object is fetched, the tracking-branch is updated and the changes merged automatically into WT (so it may cause conflicts). Hereafter some useful merge options for the "git pull" command are listed:
+- "--ff" >> to fast-forward if possible, otherwise merge-commit (default if no option specified);
+- "--no-ff" >> to always merge commit (even when fast-forward would be possible);
+- "--ff-only" >> to abort if fast-forward is not possible (i.e. avoiding merge-commit);
+- "--rebase [--preserve-merges]" >> see Section #15.
+
+§ Remember to always execute "git status" after each "git pull", in order to check the refreshed state of the repo. This is especially useful in case the project contains submodules to verify if any of them requires to be updated (in case, run "git submodule update --recursive", see Section #20).
+
+§ There can be multiple situations when executing "git pull":
+- LR and RR in sync, without WT unstanged/uncommitted/unpushed changes >> no effect;
+- LR and RR in sync, with WT unstanged/uncommitted/unpushed changes >> no effect (WT changes preserved);
+- LR ahead of RR, without WT unstanged/uncommitted/unpushed changes >> no effect;
+- LR ahead of RR, with WT unstanged/uncommitted/unpushed changes >> no effect (WT changes preserved);
+- RR ahead of LR, without WT unstanged/uncommitted/unpushed changes >> fast-forward (no conflicts);
+- RR ahead of LR, with WT unstanged/uncommitted changes not conflicting with latest RR commits >> fast-forward pull update (no conflicts and WT changes preserved);
+- RR ahead of LR, with WT unstanged/uncommitted changes conflicting with latest RR commits >> pull aborted [see 'PULL MESSAGE #1'];
+- RR ahead of LR, with LR unpushed commits having no conflicts with latest RR commits >> merge-commit (no conflicts) [see 'PULL MESSAGE #2'] - so in this case a new local commit is created representing the automatic combination of the latest RR commit and the unpushed LR commits (plus, a message is prompted asking the user to provide a comment for the merge), and by checking now the local state via "git status" Git informs you that LR is ahead of 'origin/master' by 2 commits (i.e. the "pull-merge" is just local for the moment);
+- RR ahead of LR, with LR unpushed commits having conflicts with latest RR commits >> merge conflict to solve [see 'PULL MESSAGE #3'] - so in this case Git automatically marks the issues on the conflicting files as already reported in Section #11, waiting for the user to manually resolve them (then add, commit and push) or abort the "pull-merge" (again via "git merge --abort");
+- NB #1: always try to avoid the last situations listed above (namely generating "pull-merge" conflicts) and perform "git pull" with WT clean and no LR unpushed commits (thus create a new topic branch whenever a new bugfix or feature has to be added and never work directly on the base branch).
+
+§ PULL MESSAGE #1 - Pull aborting:
+"Updating b7b6353..bbb97e7
+error: Your local changes to the following files would be overwritten by merge:
+	xyz.c
+Please, commit your changes or stash them before you can merge.
+Aborting"
+
+§ PULL MESSAGE #2 - Merge-commit:
+"remote: Enumerating objects: 5, done.
+remote: Counting objects: 100% (5/5), done.
+remote: Compressing objects: 100% (1/1), done.
+remote: Total 3 (delta 2), reused 3 (delta 2), pack-reused 0
+Unpacking objects: 100% (3/3), done.
+From https://github.com/AlectoSaeglopur/proj_16
+  4f83692..badcf67  master -> origin/master
+Merge made by the 'recursive' strategy.
+ xyz.c | 1 +
+ 1 file changed, 1 insertion(+)"
+
+§ PULL MESSAGE #3 - Conflicts:
+"Auto-merging abc.txt
+CONFLICT (content): Merge conflict in xyz.c
+Automatic merge failed; fix conflicts and then commit the result."
+
+§ The "git push" command allows to forward commits from LR to RR for the current branch. Its basic syntax is "git push [-u|--set-upstream] [<repository>] [<branch>]" (see Section #6 for more details). Keep in mind it is always good practice to fetch/pull before pushing in order to be aware of the latest RR state for that branch. In fact, trying to push when RR is ahead of LR by some commits simply fails (and that's why the work on a single topic branch should be done by one user only at a time for simplicity's sake) returning the following error:
+"! [rejected]   master -> master (fetch first)
+'error: failed to push some refs to origin'
+..."
+
+------------------------------------------------------------
+
+>> 15. REBASE & HISTORY REWRITING <<
+
+§ "Rebasing" means moving commits to a new parent, namely unique commits of a branch (source) are reapplied to the tip of another branch (destination). Since ancestor chain has changed, each of the reapplied commits has now a different commit ID. An advantage is that after rebasing the merging process from source branch to destination branch can be fast-forward, thus easier. Note that since Git actually works by estimating and versioning only the differences between consecutive commits (known as "diff" or "patch"), rebasing means reapplying the differences to the new parent commits (process called "commits reapplying"). Of course, since reapplying commits is a form of merging, this is susceptible to conflicts (e.g. if commits 'B' and 'D' modified the same sections of the same files, see the example below).
+
+§ Rebasing has both pros and cons:
++ allows to incorporate changes from parent branch more easily;
++ avoids potentially "unnecessary" commits (thus history is cleaner);
+- solved conflicts are harder to track;
+- severe issues if commits are shared with other users;
+- does not preserve the actual commits sequence (thus history is less accurate).
+
+§ Commit graph example for rebasing (aka RM) (where commits 'B'' and 'C'' add respectively the diffAB and diffBC changes from source to destination branch and are treated as completely separate commits from the original ones in terms of history):
+A -- D -- E   [destination]
+  \_ -- B -- C   [source]
+=> REBASING =>
+A -- D -- E -- B' -- C'   [destination]
+
+§ There are x2 types of rebasing:
+- "regular rebase", which is the one discussed so far;
+- "interactive rebase", which allows to rebase (by adding the "-i" option) a series of commits belonging to a specific branch - here commits can be edited, stopped, dropped/deleted, squashed (i.e. combining a specific commit with the previous one into a new single commit, combining also the related messages), fixed-up (like squash, but discarding the comment of the newer commit), reordered, etc.
+
+§ Useful commands for regular rebasing:
+- to rebase source branch to destination branch (could be even a remote one) >>  "git checkout <source_branch> && git rebase <destination_branch>" (e.g. "git checkout bugfix_358 && git rebase develop");
+- in case of conflict you can either solve them manually (see Section #12 and finally complete the rebase via "git rebase --continue", instead of the usual "git commit ...") or abort it (via "git rebase --abort").
+
+§ Useful commands for interactive rebasing:
+- to list current branch commits (starting from a specified one) in an editor in order to be modified (e.g. you might want to combine the two most recent commits B and C into a new single one Z) >> "git rebase -i <commit_id_after_which_start>";
+- NB #1: for more details refer to Coursera's lesson #16.
+
+§ Git gives also the possibility to modify (or simply slightly adjust) the most recent commit (in terms of files, comment, etc) through the "--amend" option. Note this also modifies the commit ID associated to that commit as well, thus rewrites history. Use the procedure hereafter to amend the most recent commit:
+- work on the WT by adding, modifying and/or removing files;
+- stage changes >> "git add <files-or-directories>";
+- amend commit >> "git commit --amend -m "new_comment"" or "git commit --amend --no-edit" (with the "--no-edit" option the original message is preserved).
+
+§ CAUTION: never rewrite history that has been already pushed and shared with other users!
+
+------------------------------------------------------------
+
+>> 16. PULL REQUEST <<
+
+§ "Pull request" (PR) is a feature provided by most Git hosting services (such as GitHub or BitBucket). Its ultimate goal is to improve team communication and development reliability during a source-to-destination-branch (usually a topic-to-base-branch) merging process. In particular, team members can send notifications to each others, leave comments or feedbacks, review code and approval or decline its content for merging. Note since pull-request is a feature provided basically by the hosting services (thus not a Git built-in functionality), it is not possible to handle that directly via Git bash.
+
+§ Pull requests can be actually opened at any time of a branch life:
+- at the very beginning to allow branch creation;
+- whenever comments or feedbacks on the current progress of the branch is needed;
+- when branch is ready to be reviewed and merged.
+
+§ There exist x2 pull-request cases depending on the repositories configuration:
+- "single-repository" (SR), where a source-branch merges back to a destination-branch of the same repository (i.e. the usual case where only x1 RR is involved);
+- "multi-repository" (MR), where a 'fork-repository' merges back to the 'upstream-repository' (thus x2 RRs are involved).
+
+§ Procedure for SR pull requests on GitHub:
+- create (or fetch) and checkout to new topic branch (e.g. 'bugfix_123');
+- work on WT, then stage/commit/push final changes;
+- open project on GitHub website and go to "Pull requests > New pull request";
+- here select the merging direction for branches (e.g. 'develop <- bugfix_123') and click "Create pull request" (plus, you can also select the desired merging strategy, e.g. merge-commit, squash, etc);
+- then on the right side of the webpage you can add other team members as reviewers;
+- in case there are conflicts, you can solve them directly on GitHub website on the same 'Pull requests' page and then click "Merge commit";
+- now wait for other members to review and approve;
++ on the other hand, the reviewer has to open the same "Pull requests" page on GitHub, click on "Add your review", and decide whether to comment, approve or request changes and click "Submit";
+- once approved (depending on the team PR strategy), any team member can click "Merge pull request > Confirm merge" to complete the merging procedure (PR is then automatically closed);
+- finally all users should checkout to the base branch and pull locally the latest changes just merged.
+
+§ MR pull requests can be handled either via GitHub website or Git bash (see Section #17).
+
+§ Note that opening a PR without checking for conflicts in advance may cause it to be opened and approved twice (depending on the team PR strategy). In fact, after approving the 1st PR the actual merging process is executed remotely and, if conflicts are detected, the user is asked to solve them and open another PR to get the resolution of conflicts approved too. Thus, it is always a good practice to check and solve conflicts locally and in advance before opening the PR. Hereafter the preliminary procedure to handle topic-to-base-branch merge conflicts is reported, so that the PR on GitHub will surely result conflict-free (see also Section #11 for further details):
+- create (or fetch) and checkout to new topic branch (e.g. 'bugfix_123');
+- work on WT, then stage/commit/push final changes;
+- checkout to base branch (e.g. 'develop') and pull latest changes;
+- checkout back to topic branch;
+- merge base branch into topic branch and resolve conflicts locally (if any);
+- stage/commit/push merge changes;
+- open topic-to-base-branch conflict-free PR on GitHub (as described above).
+
+------------------------------------------------------------
+
+>> 17. FORKING <<
+
+§ "Forking" means copying an existing remote repository (usually referred to as the 'source of truth') to your own GitHub account and ending up to create a second parallel remote repository. Forking workflows is common for open-source projects, so that topic-branches do not need to be shared (thus, for example, rebasing is way easier). However, you shall always pay attention to manually keep the upstream and fork repositories in sync to avoid issues, since this is not handled automatically by Git.
+
+§ A fork can be used for several reasons:
+- make experiments with or learn from the upstream repository without affecting its official workflow;
+- work independently on the same project and issue PRs only for merging back to the upstream repository;
+- switch to a different source of truth for the project.
+
+§ Useful tips for forking:
+- to create a new fork, open the project page on GitHub website and click 'Fork this repo';
+- to synchronize a fork with the latest upstream repo commits, open the project page on GitHub website and click 'Sync fork' (this creates a merge-commit on the fork RR, so then remember to update you LR as well via "git pull").
+
+------------------------------------------------------------
+
+>> 18. WORKFLOWS <<
+
+§ The term "Gitflow" refers to the standard/official versioning workflow that allows safe and continuous releases of the project. For example, the project versioning should include:
+- two main base-branches, such as 'master' (whose tagged commits contain firmware versions to release to customers) and 'develop' (for main code development);
+- any number of topic-branches for each new task to fulfill (e.g. 'hotfix_123', 'bugfix_345', 'feature_456', 'release_002', etc);
+- for more details see video '19_workflows.mp4' from minute 3:30 on.
+
+§ Some Gitflow recommendations:
+- perform only merge-commits on 'master' branch (and more in general on every base branch);
+- commit to 'master' branch only from 'release' or 'hotfix' branches;
+- after committing to 'master' branch, merge the same changes into 'develop' branch too (in order not to lose track of the updates/patches applied during the release/hotfix phase);
+- no direct work shall be done on 'master' (and more in general on any base branch).
+
+------------------------------------------------------------
+
+>> 19. STASH <<
+
+§ "Stash" commands allow to take WT uncommitted changes (both staged and unstaged), store them away for later use, and restore them to WT later:
+- to stash uncommitted changes >> "git stash [push]";
+- NB #1: after pushing a new stash entry, execute "git status" and check WT is now clean;
+- to restore latest stashed changes (linked to the stash entry labeled as 'stash@{0}') to WT and remove them from the stashing area >> "git stash pop";
+- to restore latest stashed changes to WT but keep them in the stashing area (useful if you need to apply the same stashed changes to multiple branches) >> "git stash apply";
+- to restore older changes use include the desired stash entry as additional argument >> "git stash pop|apply stash@{<num>}" (.e.g. "git stash apply stash@{3}").
+
+§ Note that by default the "git stash [push]" command stores:
+- staged changes (i.e. the changes that have been added to your index);
+- unstaged changes (i.e. changes made to files that are currently tracked by Git);
+...but does not store:
+- new files adde within WT that have not been staged yet (aka "untracked", i.e. not part of the versioning yet) >> add the "-u|--include-untracked" option to include untracked files as well, namely "git stash -u";
+- ignored files (i.e. part of the '.gitignore' file) >> add the "-a|--all" option to include both untracked files and changes to ignored files as well, namely "git stash -a".
+
+§ The user is not limited to a single stash at a time, but can push multiple times to create multiple stash entries in sequence. By default, stash entries are identified simply with a 'WIP' (aka "Work In Progress") label linked to the branch-commit pair the stash entry was generated from. The "git stash list" command can be used to list all stash entries currently stored within the stashing area. However, after a while it can be difficult to remember what each stash entry contains, because each of them is identified with a string like "stash@{0}: WIP on bugfix_123: 2e16987" or "stash@{4}: WIP on develop: f955ab0". To provide a clearer and more detailed tracking, it is recommended to include a description to each stash entry through the "-m|save "<message>"" option, namely "git stash -m|save "<message>"" (e.g. "git stash -m "stashed changes on xyz.c" -u").
+
+§ Note it is even possible to stash only specific modified files instead of them all. To do so, use "git stash push <files-or-directories> -m "<message>"".
+
+§ To retrieve info about a specific stash, use the "git stash show stash@{<num>}" command and add the "-p" option to display also all differences within modified files (e.g. "git stash show -p stash@{1}").
+
+§ Use "git stash drop stash@{<num>}" to delete a specific stash entry or "git stash clear" to delete all of them at once.
+
+§ Of course restoring stashed changes via 'pop' or 'apply' commands can generate conflicts if in the meanwhile the same sections of the same files have been modified. In this case, just resolve manually the conflicts on each file and then stage the changes as usual (see Section #12).
+
+§ Remember stash entries are actually encoded locally as commit objects. The special reference at ".git/refs/stash" points to the most recent stash, and previous stashes are referenced by the corresponding stash ref's reflogs. This is why you refer to each stash entry as stash@{<num>}, since you're actually referring to the n-th reflog entry of the stash ref.
+
+§ Note stash commands do not apply by default on submodules too. Hereafter some useful commands to stash changes on submodules in parallel (see Section #20 for more details):
+- to stash all changes within both parent project and submodules >> "git stash -m "<message>" -u && git submodule foreach --recursive git stash -m "<message>" -u";
+- to reapply all changes stashed in the previous step to both parent project and submodules >> "git stash apply && git submodule foreach --recursive git stash apply" -> CAUTION: working only if they all have the same stash index;
+- clear all stash entries for both parent project and submodules >> "git stash clear && git submodule foreach --recursive git stash clear".
+
+------------------------------------------------------------
+
+>> 20. SUBMODULES <<
+
+§ Git submodules allow to keep an existing Git repository as a subdirectory within another main Git repository. Submodules are simply a reference to another repository at a particular snapshot in time, and enable a Git repository to incorporate and track version history of external code.
+
+§ A Git submodule is a record within a host Git repository that points to a specific commit within another external repository. Submodules are static and only track specific commits. Submodules do not track Git refs or branches and are not automatically updated when the host repository is updated. When adding a submodule to a repository a new ".gitmodules" file is created. The ".gitmodules" file contains metadata about the mapping between the submodule project's URL and local directory. If the parent repository has multiple submodules, the ".gitmodules" file has an entry for each submodule.
+
+§ Typical submodule use cases:
+- to lock a code section to a specific commit for your own safety in case an external component or subproject is changing too fast or upcoming changes might break some APIs;
+- when you have a component that is not updated very often and you want to track it as a vendor dependency;
+- when you are delegating a piece of the project to a third party and you want to integrate their work at a specific time or release (assuming updates are not too frequent);
+- more in general to increase projects modularity and reusability.
+
+§ Useful commands for submodules:
+- to add a new and remote submodule to a local parent repository >> "git submodule add <url>" and then changes shall be staged/committed/pushed in order for the submodule to become a steady part of the parent project (after pushing to RR open GitHub website and check the submodule commit-reference (e.g. "@3e5a7cd") has been added to the parent project);
+- after cloning a remote repository containing submodules remember to manually initialize these (otherwise, submodules folders would remain empty) >> "git submodule update --init --recursive";
+- to update changes on all project submodules from RR to WT >> "git submodule update --recursive [--remote]";
+- use "git status" from the parent project to verify if any submodule (in case, marked as "new commits") needs to be updated via the aforementioned command;
+- alternatively, submodules can be updated one by one by opening a bash inside each of their subfolders and executing the usual "git pull" command;
+- to apply a standard Git command on all submodules from the parent project >> "git submodule foreach --recursive <command>" (e.g. "git submodule foreach --recursive git reset --hard" or "git submodule foreach --recursive git clean -df");
+- to show a list of all project submodules and their currently checked out commit >> "git submodule status".
+
+§ Once submodules are properly initialized and updated within a parent repository they can treated as usual stand-alone repositories, meaning they have their own branches and history. When making changes to a submodule it is important to push submodule changes and then update the parent repositories reference to that submodule.
+
+§ Remember that changes on submodules cannot be staged/committed/pushed directly from the parent repository. To apply changes on a submodule, open a Git bash inside its subfolder, create and checkout to a dedicated topic branch for the changes to be made (or fetch and checkout if already created remotely, for instance via Jira), modify the code, stage/commit/push the changes and then open a PR to merge back into submodule base branch. Finally, to make the parent project point to the latest version of the submodule, at submodule level checkout to base branch (the destination one of the aforementioned PR) and pull, then at parent project level simply add/commit/push the submodule reference update (with a message like "updated submodule reference"). 
+
+§ To locally update a submodule whose remote path has been lately changed:
+- delete the related folder within LR's source folder;
+- delete the related folder within LR's ".git" folder;
+- open Git bash at parent project level and type "git submodule sync && git submodule update --recursive";
++ alternatively, you could simply delete the entire WT/LR and clone it again from scratch.
+
+------------------------------------------------------------
+
+>> 21. RESET <<
+
+§ The "reset" operation primarily undoes one or multiple commits and reverts back to a previous state of the project by removing all subsequent commits, thus literally resets 'HEAD' to the specified state.
+
+§ Useful reset commands:
+- to unstage specific files or directories (i.e. to undo previous "git add" commands) within current branch >> "git reset <file-or-directory>" (e.g. "git reset xyz.c");
+- to unstage all files and directories within current branch >> "git reset";
+- to unstage all files and directories and also reset WT to latest commit state (i.e. cancel all staged and unstaged changes) >> "git reset --hard";
+- to locally delete latest commits, move back to a previous specified commit and reset WT to that previous commit state (thus causing to lose all deleted commits changes) >> "git reset --hard <commit_id>";
+- to locally delete latest commits, move back to a previous specified commit but preserving all deleted commits changes inside staging area >> "git reset --soft <commit_id>";
+- to locally delete latest commits, move back to a previous specified commit but preserving all deleted commits changes inside WT >> "git reset <commit_id>".
+
+------------------------------------------------------------
+
+>> 22. REVERT <<
+
+§ The "revert" operation inverts the changes from a specified commit and creates a new revert-commit. The ref pointers are then updated to point at the new revert commit making it the tip of the branch.
+
+§ The 'revert' command has two important advantages over the 'reset' one:
+- it does not change the project history, therefore safer for commits that have been already pushed to a shared remote repository (so can be used on public history too);
+- it is able to target an individual commit at an arbitrary point in the history, whereas 'reset' can only work backward from the current commit and delete latest commits until the desired one.
+
+§ Useful revert commands:
+- to revert a branch to some previous commit >> "git revert <commit_id_to_revert>" (e.g. "git revert HEAD" to create a new commit reverting the very last commit only, i.e. restoring the second-to-last commit).
+
+------------------------------------------------------------
+
+>> 23. RESTORE
+
+§ The "restore" operation undoes unstaged changes within the WT.
+
+§ Useful restore commands:
+- to revert unstaged changes on specific files or directories within WT >> "git restore <file-or-directory>" (e.g. "git restore xyz.c");
+- to revert all unstaged changes within WT (i.e. move back WT to latest commit state) >> "git restore ." (similar to "git reset --hard", but without affecting staged changes).
+
+------------------------------------------------------------
+
+>> 24. CLEAN <<
+
+§ The "clean" operation primarily undoes untracked changes within the WT.
+
+§ Useful clean commands:
+- add the "-n" flag to just display WT untracked files that could be removed;
+- add the "-d" flag to apply the command recursively on subdirectories too;
+- add the "-x" flag to apply the command on ignored files too (i.e. those files still present locally within WT but no more part of the versioning);
+- add the "-f" flag to actually force the removal of the selected WT untracked/ignored files or directories;
+- NB #1: as a rule of thumb, use "git clean -nd[x] [<subpath>]" to check which files would be removed, and "git clean -df[x] [<subpath>]" to actually execute the action;
+- add the "-i" option to use the command in interactive mode (i.e. to decide actions file by file) >> "git clean -i [<subpath>]".
+
+------------------------------------------------------------
+
+>> 25. LOG <<
+
+§ The "log" command shows information about the current branch commit history. By default it provides a limited and detailed list of commits (i.e. including hash, author, message, etc) in reverse time order, which can be further lengthened or stopped by pressing respectively the 'Enter' or 'q' key.
+
+§ Useful log commands:
+- add the "--oneline" flag to display the history in a more concise way by ignoring most commit details;
+- add the "--graph" flag to display the commit history as a graph tree (and not simply as a list);
+- add the "-<X>" flag to display only the X latest commits instead of the whole list >> "git log [--oneline] -X" (e.g. "git log --oneline -5");
+- add the "--skip=<Y>" not to display the Y latest commits;
+- add the "--since="<date-or-time>"" to display only commits from the specified date or time frame onwards (e.g. "git log --since="1 day ago"");
+- add the "--before"<date-or-time>"" to display only commits from the specified date or time frame backwards (e.g. "git log --before"4 hours ago"").
+
+------------------------------------------------------------
+
+>> 26. SHOW <<
+
+§ The "show" command displays details (e.g. author, date, messages, etc) about specified Git objects (i.e. commits, tags, blobs and trees).
+
+§ Useful show commands:
+- add the "--oneline" flag to most object details >> "git show <obj_id> [--oneline]" (e.g. "git show HEAD --oneline" or "git show 05ffe6e3").
+
+------------------------------------------------------------
+
+>> 27. DIFF <<
+
+§ The "diff" command shows changes file by file between x2 specified data sets (such as WT, commit, index, etc).
+
+§ Useful diff commands:
+- to display all differences between WT and index (i.e. unstaged changes) >> "git diff";
+- to display all differences between index and LR (i.e. uncommitted changes) >> "git diff --cached";
+- to display all differences between LR and RR (i.e. unpushed changes) >> "git diff <remote/branch>" (e.g. "git diff origin/develop");
+- to display all differences between two commits >> "git diff <older_commit_id> <newer_commit_id>" (e.g. "git diff a7db725b~ a7db725b");
+- to display differences only on a single file, add its path and name as additional argument >> "git diff [...] <path/file>";
+- add the flag "--submodule=diff" to display changes on submodules files too;
+- add the "--word-diff=plain" flag to display changes with inline format;
+- add the "--ignore-space-at-eol" flag to ignore end-of-line whitespace changes;
+- NB #1: untracked files are not detected by 'diff'.
+
+------------------------------------------------------------
+
+>> 28. BLAME <<
+
+§ The "blame" command is a versatile troubleshooting utility that examines line by line the content of project files and for each line reports the author, commit ID and date of its last modification. This command is often exploited online via graphical GUIs on Git hosting.
+
+§ Useful blame commands:
+- to show information about last line by line modifications within a file >> "git blame <path/file>";
+- add the "-e" flag to display author's email instead of username;
+- add the "-L <start_line>,<final_line>" to limit the line-range to show (e.g. "git blame src/xyz.c -L 4,20");
+- add the "-w" flag to ignore whitespace changes.
+
+------------------------------------------------------------
+
+>> 29. CHERRY PICK <<
+
+§ The "cherry-pick" command picks an arbitrary commit from a branch and applies it to the 'HEAD' of another branch. This command can be useful for undoing changes (e.g. if a commit has been accidentally applied to a wrong branch, you can simply checkout to correct branch and then cherry-pick the commit) or copying some project changes to another independent branch (e.g. after solving a bug on a hotfix branch, to apply the changes on the official 'develop' branch too). However, note this may not be always a best practice, since cherry-picking can cause duplicate commits and in many scenarios traditional merges are preferred.
+
+§ Useful cherry-pick commands:
+- to apply another branch's commit to the currently checked out branch's 'HEAD' >> "git cherry-pick <commit_id>" (e.g. "git cherry-pick 30b2665");
+- add the "-n|--no-commit" flag to prevent the command from automatically creating a new commit;
+- add the "-e|--edit" flag to force Git to prompt for a commit message before applying the cherry-pick operation (otherwise the message is the same as the original by default);
+- in case of conflicts you can either decide to solve them and then stage/commit/push or aborting the command via "git cherry-pick --abort" (available only if the "--no-commit" flag has not been added to the previous command).
+
+§ Commit graph example for cherry-pick (where commit 'C' from source branch is applied to 'HEAD' of destination branch, becoming part of its history as well):
+A -- E -- F   [destination]
+  \_ B -- C -- D   [source]
+=> CHERRY-PICK =>
+A -- E -- F -- C   [destination]
+  \_ B -- C -- D   [source]
+
+§ Potential conflicts are marked as follows:
+  <<<<<<< HEAD
+  ...
+  =======
+  ...
+  >>>>>>> <commit_id> (<commit_message>)
+
+------------------------------------------------------------
+
+>> 30. BISECT <<
+
+§ The "bisect" operation is a powerful debug feature exploiting a binary search algorithm to find which commit in the project history introduced a known bug. After marking the first known 'bad' commit (i.e. where the issue has been first detected) and the last 'good' commit (i.e. where the issues not present yet), the command picks the mid-commit between those two endpoints and asks the user whether the selected commit is faulty or not. Then it continues narrowing down the range until it finds the exact commit that introduced the bug. If the search range is of N commits, we should expect to test just 1+log2(N) commits thanks to this approach, instead of roughly N/2 in case of a linear search.
+
+§ Note at each step of the bisect session Git automatically checks out to a new commit within the specified range and the good/bad outcome shall be given by the user after building and testing the project at that specific commit.
+
+§ Info about the latest bisect section are stored into the project subfolder ".git/refs/bisect".
+
+§ Useful bisect commands:
+- to start the bisect session >> "git bisect start";
+- to set the initial search range >> "git bisect bad [<first_bad_commit_id>]" (if not specified, the commit ID is assumed to be the current HEAD) and "git bisect good <last_good_commit_id>";
+- to mark the correctness of the currently checked out commit at each step >> "git bisect good|bad";
+- to skip one or more commits within the search range (for instance, helpful to avoid making a decision on commits that for some reason cannot be tested) >> "git bisect skip [<commit_id>]" (if not specified, the commit ID is assumed to be the one currently checked out) or "git bisect skip <commitA_id>..<commitB_id>";
+- to recap what has been done so far in the bisect session >> "git bisect log";
+- to close (once the faulty commit has been detected) or abort the bisect session by cleaning up the bisect state and moving WT to the original HEAD >> "git bisect reset";
+- NB #1: if you have a script able to tell if the currently checkout out commit code is good or bad (e.g. exploiting unit test scripts), you can automate the bisect session via "git bisect run <script> [<arguments>]".
+
+§ Example of bisect session:
+
+ValmoFil@ITFRLrmcwqD4Wlz MINGW64 /c/git_projects/ETO_SWFW_Projects/FPP_Peacock_HUI (develop)
+$ git log --oneline -7
+2720f1b7 (HEAD -> develop, origin/develop, origin/HEAD) Pull request #100: Porting build fix from SUPEX
+333ce58a Porting build fix from SUPEX
+9e3405b4 Pull request #99: PRJPEA2 557 peacock release hui 8.0
+69202fd4 (origin/PRJPEA2-557-peacock-release-hui-8.0, PRJPEA2-557-peacock-release-hui-8.0) updated notes
+b86dbbee new cfg for 285_145: C017
+0db8e5b2 updated version V08T00
+ea2d9b5b Pull request #98: Bugfix/PRJPEA2 547 liquid food sensor no power at wait load phase
+
+ValmoFil@ITFRLrmcwqD4Wlz MINGW64 /c/git_projects/ETO_SWFW_Projects/FPP_Peacock_HUI (develop)
+$ git bisect start
+status: waiting for both good and bad commits
+
+ValmoFil@ITFRLrmcwqD4Wlz MINGW64 /c/git_projects/ETO_SWFW_Projects/FPP_Peacock_HUI (develop|BISECTING)
+$ git bisect bad
+status: waiting for good commit(s), bad commit known
+
+ValmoFil@ITFRLrmcwqD4Wlz MINGW64 /c/git_projects/ETO_SWFW_Projects/FPP_Peacock_HUI (develop|BISECTING)
+$ git bisect good ea2d9b5b
+Bisecting: 2 revisions left to test after this (roughly 2 steps)
+[69202fd4266bf2a3b2abb72f08958aee7c793fe9] updated release notes
+
+ValmoFil@ITFRLrmcwqD4Wlz MINGW64 /c/git_projects/ETO_SWFW_Projects/FPP_Peacock_HUI ((69202fd4...)|BISECTING)
+$ git bisect good
+Bisecting: 0 revisions left to test after this (roughly 1 step)
+[333ce58a5596b5f92dc1db69c25dd1c08da75eb1] Porting build fix from SUPEX
+
+ValmoFil@ITFRLrmcwqD4Wlz MINGW64 /c/git_projects/ETO_SWFW_Projects/FPP_Peacock_HUI ((333ce58a...)|BISECTING)
+$ git bisect bad
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[9e3405b4c17f778180388203c9e17c5530281a07] Pull request #99: PRJPEA2 557 peacock release hui 8.0
+
+ValmoFil@ITFRLrmcwqD4Wlz MINGW64 /c/git_projects/ETO_SWFW_Projects/FPP_Peacock_HUI ((9e3405b4...)|BISECTING)
+$ git bisect good
+333ce58a5596b5f92dc1db69c25dd1c08da75eb1 is the first bad commit
+commit 333ce58a5596b5f92dc1db69c25dd1c08da75eb1
+Author: Dario Esposito <dario.esposito@electrolux.com>
+Date:   Fri Jun 28 14:29:58 2024 +0200
+  Porting build fix from SUPEX
+  ProjectSpecificPostBuild.cmake | 2 ++
+  1 file changed, 2 insertions(+)
+ 
+ValmoFil@ITFRLrmcwqD4Wlz MINGW64 /c/git_projects/ETO_SWFW_Projects/FPP_Peacock_HUI ((9e3405b4...)|BISECTING)
+$ git bisect reset
+Previous HEAD position was 9e3405b4 Pull request #99: PRJPEA2 557 peacock release hui 8.0
+Switched to branch 'develop'
+Your branch is up to date with 'origin/develop'.
+
+------------------------------------------------------------
+
+>> 31. ALIAS <<
+
+§ Aliases provide custom shortcuts to standard Git commands.
+
+§ Useful alias commands:
+- to create a new alias >> "git config --global alias.<custom_command> '<git_expression>'" (e.g. after defining "git config --global alias.newbr 'checkout -b'", from now on the command "git newbr <branch>" becomes equivalent to "git checkout -b <branch>");
+- to list all existing aliases >> "git config --get-regexp ^alias";
+- to delete an existing alias >> "git config --global --unset alias.<custom_command>" (e.g. "git config --global --unset alias.newbr").
+
+------------------------------------------------------------
+
+>> 32. GUI <<
+
+§  Git GUI is a straightforward alternative to the standard bash for some specific actions. In particular, this can come in handy:
+- to quickly check differences between WT and index (and decide whether to stage or revert specific hunks, if needed);
+- to easily handle stage, commit and push operations.
+
+§ Useful GUI tips:
+- to open it type "git gui" on bash (to open GUI and still be able to write commands on bash, type "git gui&" instead);
+- NB #1: inside the GUI the top-left and bottom-left boxes represents respectively WT and index;
+- to stage/unstage a single file changes, just left-click on that file within the top-left box (the file is then moved automatically to index/WT);
+- to create a commit, add a message in the bottom-right box and click the button 'Commit';
+- to push new LR commits to RR, click the button 'Push';
+- to display unstaged changes within a submodule, right-click on it and select 'Start Git GUI in the submodule';
+- to stage or revert only single sections of a file, right-click on it and select respectively 'Stage hunk for commit' or 'Revert hunk';
+- in case a hunk has been mistakenly reverted, undo the revert by clicking on it and selecting 'Undo last revert' (note this works only on the very last hunk reverted).
+
+------------------------------------------------------------
+
+>> 33. HOOKS <<
+
+§ Git "hooks" are scripts that run automatically every time a specific event occurs within the repository. They let you customize Git’s internal behavior and can be used to automate or optimize virtually any aspect of your development workflow. Hooks reside in the '.git/hooks' directory of every repository, which Git automatically populates with example scripts during the project initialization and that represent most of the available hooks. As long as their extension is '.sample' they are prevented from being executed, thus to make a hook effective just remove any extension and assure its name matches exactly one of the available Git hooks. A hook with an arbitrary name (e.g. created from scratch by the user, such as "pre-checkout") not matching one of the available one will not be recognized and in turn executed, since not supported by Git.
+
+§ The built-in scripts are mostly shell scripts, but you can use any scripting language you like as long as it can be run as an executable. The shebang line (which shall be placed at the very 1st line of the script and by default is "#!/bin/sh") in each script defines how your file should be interpreted. So, to use a different language just change it to the path of your interpreter (e.g. "#!/usr/bin/env python" to have a Python hook). The body of the hook script can contain any kind of actions supported (e.g. printing on shell, executing Git commands, parsing of data, etc).
+
+§ Remember hooks are local for any repository (thus not copied when cloning the latter) and not part of the project versioning.
+
+§ For practical examples see the sample "post-checkout_BASH" and "post-checkout_PYTHON" files, representing a hook executed automatically after any call of the 'git checkout' command in both bash and Python language. To make them effective just copy them to the '.git/hooks' directory of your current repository and rename them simply as 'post-checkout' (one at a time), then execute any 'git checkout' command to check they are been correctly launched.
+
+§ Example of bash hook script:
+#!/bin/sh
+echo " >> start of bash hook..."
+git status
+git log --oneline -5
+echo " >> end of bash hook..."
+
+§ Example of Python hook script:
+#!/usr/bin/env python
+import sys
+hook_name = sys.argv[0]
+print(">> start of python hook...")
+print("executing " + hook_name)
+print(">> end of python hook...")
+
+§ For the official list oF all the available Git hooks see here: https://git-scm.com/docs/githooks
+
+------------------------------------------------------------
+
+>> 34. VARIOUS <<
+
+§ Useful Linux commands the can be used on Git bash as well:
+- to show all files and directories within current folder (including hidden ones) >> "ls -a";
+- to clear shell >> "clear".
+
+§ Additional useful Git commands:
+- to get an overview of the most common commands >> "git help";
+- to get info about a specific command >> "git help <command>" or "git <command> -h" (e.g. "git status -h");
+- to check current Git version installed >> "git --version";
+- to solve the 'HEAD detached' issue on current branch (assuming no relevant untracked changes present), just checkout to the same branch in order to reset 'HEAD' to its latest commit.
+
+§ Git wildcards:
+- to apply actions only on a specific project subfolder, add an extra path to commands >> e.g. "git status src";
+- to apply actions only on files with a specified extension, use the '*' wildcard >> e.g. "git status src\*.c" (to check the status of all '.c' files within 'src' subfolder) or "git add \*.c \*.h" (to stage only changes of all '.c' and '.h' files within the whole project);
+- to apply actions on all files matching a specific name pattern regardless of their path within project, use the '**' wildcard >> "git add **\xyz.c" (to stage changes on one or multiple files named 'xyz.c' in any position within the project) or "git add **\xyz.*" (to stage changes on all files named 'xyz' with any extension in any position within the project, e.g. useful to include at same time both '.h' and '.c' files of the same module);
+- for more details about pattern-matching and wildcards, see "ignore_wildcard_patterns.pdf".
+
+§ GitHub tips:
+- to change repository visibility (public or private), transfer repository ownership or delete repository, go to "github website > project > settings > (scroll down) > danger zone";
+- the versioning 'graph-view' (see "github website > insights > network") is enabled only for paid versions (e.g. 'Enterprise') or if the repository is kept public;
+- to add branch protection rules, go to "github website > project > settings > branches > add branch protection rule" (for example, set 'Branch name pattern' to 'master', tick 'Require a pull-request before merging', then below tick 'Require approvals' and set 'Required number of approvals' as desired, and finally tick 'Do not allow bypassing the above settings');
+- to give access to a repository you own to another team members (so that they can gain pull/push rights on that), the latter shall be set as "collaborator" of the project (note this shall be repeated also for all submodules included in the parent repo) by going to "github website > project > settings > collaborators > add people", then they shall accept the invitation received on GitHub website;
+- NB #1: A repository set as public by the owner is visible and clonable by any GitHub user, however only if users are added as collaborators can push too - otherwise, if the owner sets the repository as private, the only way for another user to clone/push is to be included as a collaborator of the project;
+- to check the differences between two remtoe branches, go to "github website > project > branch (different from 'master' one) > contribute > compare" and select the two branches  to compare in the upper bar.
+
+§ Regarding the different kinds of topic branches that you can create on GitHub:
+- "feature branch", implementing new features (e.g. adding Bluetooth connectivity to the project);
+- "bugfix branch", fixing a bug during firmware development or testing;
+- "hotfix branch", fixing a bug on firmware version already release on the market.
+
+------------------------------------------------------------
+
+>> REFERENCES <<
+
+§ For further documentation visit:
+- "https://git-scm.com/docs/";
+- "https://www.atlassian.com/git/tutorials".
