@@ -15,7 +15,7 @@ from time import sleep
 
 ### PARAMETERS ###
 
-path_to_songs_win = 'C:\\Users\\VKN\\Music\\'                   # absolute or relative path to songs folder for Windows OS
+path_to_songs_win = 'H:\\Music\\'                               # absolute or relative path to songs folder for Windows OS
 path_to_songs_lnx = '/home/vkn/Music/'                          # absolute or relative path to songs folder for Linux OS
 songs_extens = '.mp3'                                           # songs extension to be filtered
 

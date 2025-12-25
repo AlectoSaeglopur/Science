@@ -1,30 +1,35 @@
+
 %% SET FONT, FORMAT AND TYPE OF DOCUMENT %%
-\documentclass[10pt,a4paper]{moderncv}		% Formats: a4paper, letterpaper, a5paper, legalpaper, executivepaper, landscape
+
+\documentclass[10pt,a4paper]{moderncv}   		% Formats: a4paper, letterpaper, a5paper, legalpaper, executivepaper, landscape
+
+
 
 %% SET STYLE AND COLOR %%
-\moderncvtheme[purple]{classic}				% Color: blue, orange, green, red, purple, grey or black | Style: casual, classic, oldstyle, banking
+
+\definecolor{cst_color}{RGB}{30,150,0}  		% RGB color map (each between 0 and 255)
+\colorlet{color1}{cst_color}
+\moderncvstyle{classic}
+%\moderncvtheme[blue]{classic}					% Color: blue, orange, green, red, purple, grey or black | Style: casual, classic, oldstyle, banking
+
+
+
 
 % ADD PACKAGES %%
-\usepackage[english]{babel}
+
+\usepackage[english]{babel}						% to enable language checker
 \usepackage[utf8]{inputenx}
 \usepackage[scale=0.828,top=1cm, bottom=2cm]{geometry}
-
-\usepackage{color,soul}						% to use the highlight option (during debug)
-\usepackage{fontawesome}					% to use icons in the contacts section 
-%\moderncvicons{awesome}						% use "awesome" icons
-
+\usepackage{color,soul}							% to use the highlight option (during debug)
+%\usepackage{fontawesome}						% to use icons in the contacts section 
 \usepackage{relsize}
 \usepackage{xspace}
 \usepackage{newtxmath}
 \newcommand{\Rplus}{\protect\hspace{+.01em}\protect\raisebox{.35ex}{\smaller{\smaller\textbf{+}}}}
 \newcommand{\Cpp}{\mbox{C\Rplus\Rplus}\xspace}
-
-\setlength{\hintscolumnwidth}{4cm}			% to extend the left column
+\setlength{\hintscolumnwidth}{4cm}				% to extend the left column
 \AtBeginDocument{\recomputelengths}
-
-\pagenumbering{arabic}						% set page numbering style
-
-\renewcommand*{\homepagesymbol}{\faGlobe $ $ }		% or \faHome
+\renewcommand*{\homepagesymbol}{\faHome$ $ }
 \RenewDocumentCommand{\social}{O{}O{}m}{%
   \ifthenelse{\equal{#2}{}}{
       \ifthenelse{\equal{#1}{linkedin}}{\collectionadd[linkedin]{socials}{#3}}{}
@@ -33,9 +38,20 @@
       \ifthenelse{\equal{#1}{skype}}{\collectionadd[skype]{socials}{#3}}{}
     }{\collectionadd[#1]{socials}{\protect\httplink[#3]{#2}}}}
 
+\pagenumbering{Roman}							% configure page numbering style (from here on)
+\nopagenumbers									
+\AtEndPreamble{%
+  \AtBeginDocument{%
+          \newlength{\pagenumberwidth}%
+          \settowidth{\pagenumberwidth}{\color{color2}\addressfont\thepage}%
+          \fancypagestyle{plain}{%
+            \fancyfoot[C]{\thepage} }
+          \pagestyle{plain}}}
 
-% PERSONAL INFO AND CONTACTS
-\firstname{\vspace{.2cm} \hspace{-0.8cm} {\fontsize{31}{35}\selectfont Angela Boccadamo}}
+
+%% PERSONAL INFO AND CONTACTS %%
+
+\firstname{\vspace{.2cm} \hspace{-0.8cm} {\fontsize{35}{35}\selectfont Angela Boccadamo}}
 \familyname{}
 \title{\vspace{1cm} Curriculum Vitae}
 \address{\textbf{\vspace{0.1cm} Contatti}}
@@ -74,13 +90,18 @@ maturato esperienza internazionale e sviluppato capacità di teamworking e inter
 
 \section{Esperienze lavorative}
 
+\cvline{Mar. 2023 - Presente \:  $\bullet$}{\textbf{Chef de Rang} presso \textbf{Best Western Hotel Nettuno} (Brindisi) \vspace{0.06cm} \newline
+Impiegata come responsabile e supervisore di sala, addetta agli ordini verso i fornitori, nell'accoglienza clienti e servizio al tavolo.}
+
+\vspace{0.4cm}
+
 \cvline{Giu. 2021 - Set. 2022 \:  $\bullet$}{\textbf{Chef de Rang} presso \textbf{Guna Beach} (Brindisi) \vspace{0.06cm} \newline
 Impiegata come responsabile ai tavoli con ruoli di coordinazione della sala, accoglienza clienti, servizio al tavolo, interprete per la clientela estera e training di colleghi junior.}
 
 \vspace{0.4cm}
 
 \cvline{Ott. 2020 - Mar. 2021 \:  $\bullet$}{\textbf{Banconista} presso \textbf{Supermercato DOK} (Brindisi) \vspace{0.06cm} \newline
-Impiegata come adddetta al reparto salumeria nel settore GDO.}
+Impiegata come addetta al reparto salumeria nel settore GDO.}
 \vspace{0.4cm}
 
 \cvline{Giu. 2018 - Set. 2019 \:  $\bullet$}{\textbf{Chef de Rang} presso \textbf{Ristorante-Pizzeria Le Pavoncelle} (Villasimius, Cagliari) \vspace{0.06cm} \newline
