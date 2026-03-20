@@ -1103,7 +1103,7 @@ but does NOT store:
 \item[\mybulletlvA] Once submodules are properly initialized and updated within a parent repository they can treated as usual stand-alone repositories, meaning they have their own branches and history. When making changes to a submodule it is important to push submodule changes and then update the parent repositories reference to that submodule.
 \myparvspace
 
-\item[\mybulletlvA] § Remember that changes on submodules cannot be staged/committed/pushed directly from the parent repository. To apply changes on a submodule, open a Git bash inside its subfolder, create and checkout to a dedicated topic branch for the changes to be made (or fetch and checkout if already created remotely, for instance via Jira), modify the code, stage/commit/push the changes and then open a PR to merge back into submodule base branch. Finally, to make the parent project point to the latest version of the submodule, at submodule level checkout to base branch (the destination one of the aforementioned PR) and pull, then at parent project level simply add/commit/push the submodule reference update (with a message like \textit{"updated submodule reference"}).
+\item[\mybulletlvA] Remember that changes on submodules cannot be staged/committed/pushed directly from the parent repository. To apply changes on a submodule, open a Git bash inside its subfolder, create and checkout to a dedicated topic branch for the changes to be made (or fetch and checkout if already created remotely, for instance via Jira), modify the code, stage/commit/push the changes and then open a PR to merge back into submodule base branch. Finally, to make the parent project point to the latest version of the submodule, at submodule level checkout to base branch (the destination one of the aforementioned PR) and pull, then at parent project level simply add/commit/push the submodule reference update (with a message like \textit{"updated submodule reference"}).
 \myparvspace
 
 \item[\mybulletlvA] To locally update a submodule whose remote path has been lately changed:
@@ -1159,6 +1159,42 @@ but does NOT store:
 \begin{itemize}
   \item[\mybulletlvB] to revert a branch to some previous commit \mydiv \mycmd{git revert <commit\_id\_to\_revert>} (e.g. \textit{git revert HEAD} to create a new commit reverting the very last commit only, i.e. restoring the second-to-last commit).
 \end{itemize}
+\myparvspace
+
+\item[\mybulletlvA] \textbf{NB \#1}: To revert a merge-commit the procedure is slightly different. In this case the same ID and the additional option \textit{-m} shall be provided in order to specify the desired parent. For instance, let's assume a topic-branch TB (with head-commit X) has been mistakenly merged back into the related base-branch BB (whose previous head commit was Y), generating a new commit Z within BB.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[node distance=2cm,auto,>=latex']
+    \node [circle,draw,scale=0.85] (A2) [right of = ?, node distance=3.5cm] {.};
+    \node [circle,draw,scale=0.85] (B2) [right of = A2, node distance=\mytzbrdist, yshift=-1.5cm] {.};
+    \node [circle,draw,scale=0.85] (C2) [right of = B2, node distance=\mytzbrdist] {X};
+    \node [circle,draw,scale=0.85] (D2) [right of = A2, node distance=\mytzbrdist] {.};
+    \node [circle,draw,scale=0.85] (E2) [right of = D2, node distance=\mytzbrdist] {Y};
+    \node [circle,draw,scale=0.85] (M) [right of = E2, node distance=\mytzbrdist] {Z};
+
+    \path[<-] (A2) edge node {} (D2);
+    \path[<-] (D2) edge node {} (E2);
+    \path[<-] (E2) edge node {} (M);
+    \path[<-] (A2) edge node {} (B2);
+    \path[<-] (B2) edge node {} (C2);
+    \path[<-] (C2) edge node {} (M);
+
+    \node [draw=none,scale=0.85,\mytzbrcolor] (Src) [below of=C2,xshift=-0.1cm,node distance=0.7cm] {\textit{TB}};
+	\node [draw=none,scale=0.85,\mytzbrcolor] (Dst) [above of=M,xshift=-0.1cm,node distance=0.7cm] {\textit{BB}};
+\end{tikzpicture}
+\end{figure}
+
+First check via \textit{git log} the merge-commit to be reverted in order to find the number associated to the parent branch commit to revert back to (i.e. \textbf{1} or \textbf{2}). In the template hereafter, \#X = 2 and \#Y = 1:
+
+\begin{itemize}
+  \item[] \hspace{4mm} \textit{commit Z-hash}
+  \item[] \hspace{4mm} \textit{Merge: Y-hash X-hash}
+  \item[] \hspace{4mm} \textit{Author: ...}
+  \item[] \hspace{4mm} \textit{Date:   ...}
+\end{itemize}
+
+Then to revert from commit Z to Y on BB, use \mycmd{git revert merge\_commit\_id -m parent\_number\_to\_keep [--no-commit]} (e.g. \textit{git revert Z\_hash -m 1}). Add the optional \textit{--no-commit} flag to review applied changes before committing).
 \end{itemize}
 \mysecvspace
 

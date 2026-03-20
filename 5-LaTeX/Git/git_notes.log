@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2025.9.28)  11 OCT 2025 22:46
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2025.9.28)  20 MAR 2026 22:44
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1238,13 +1238,13 @@ LaTeX Warning: `!h' float specifier changed to `!ht'.
 [21]
 
 [22]
-LaTeX Font Info:    Font shape `U/msa/m/n' will be
-(Font)              scaled to size 5.21004pt on input line 1398.
-LaTeX Font Info:    Font shape `U/msb/m/n' will be
-(Font)              scaled to size 5.21004pt on input line 1398.
-
 
 [23]
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 5.21004pt on input line 1434.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 5.21004pt on input line 1434.
+
 
 [24]
 
@@ -1252,20 +1252,22 @@ LaTeX Font Info:    Font shape `U/msb/m/n' will be
 
 [26]
 
+[27]
+
 Package hyperref Warning: Option `colorlinks' has already been used,
-(hyperref)                setting the option has no effect on input line 1616.
+(hyperref)                setting the option has no effect on input line 1652.
 
 
 
-[27] (./git_notes.toc
+[28] (./git_notes.toc
 
-[28])
+[29])
 \tf@toc=\write5
 \openout5 = `git_notes.toc'.
 
 
 
-[29] (./git_notes.aux)
+[30] (./git_notes.aux)
  ***********
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2025-09-02>
@@ -1274,10 +1276,10 @@ Package rerunfilecheck Info: File `git_notes.out' has not changed.
 (rerunfilecheck)             Checksum: E51F9C4D1FBDDC2E678523EF4DBCD6B1;3928.
  ) 
 Here is how much of TeX's memory you used:
- 48914 strings out of 467748
- 1124998 string characters out of 5431138
+ 48917 strings out of 467748
+ 1125048 string characters out of 5431138
  1849397 words of memory out of 5000000
- 76276 multiletter control sequences out of 15000+600000
+ 76277 multiletter control sequences out of 15000+600000
  714126 words of font info for 610 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  102i,13n,107p,1416b,1088s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1288,10 +1290,10 @@ onts/type1/public/fpl/fplrc8a.pfb><c:/texlive/2025/texmf-dist/fonts/type1/urw/p
 alatino/uplb8a.pfb><c:/texlive/2025/texmf-dist/fonts/type1/urw/palatino/uplbi8a
 .pfb><c:/texlive/2025/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb><c:/texliv
 e/2025/texmf-dist/fonts/type1/urw/palatino/uplri8a.pfb>
-Output written on git_notes.pdf (29 pages, 222962 bytes).
+Output written on git_notes.pdf (30 pages, 224955 bytes).
 PDF statistics:
- 419 PDF objects out of 1000 (max. 8388607)
- 368 compressed objects within 4 object streams
- 72 named destinations out of 1000 (max. 500000)
+ 426 PDF objects out of 1000 (max. 8388607)
+ 374 compressed objects within 4 object streams
+ 74 named destinations out of 1000 (max. 500000)
  104221 words of extra memory for PDF output out of 106986 (max. 10000000)
 
