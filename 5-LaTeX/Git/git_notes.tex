@@ -1034,9 +1034,12 @@
 \end{itemize}
 but does NOT store:
 \begin{itemize}
-  \item[\mybulletlvB] new files adde within WT that have not been staged yet (aka \textit{untracked}, i.e. not part of the versioning yet) \mydiv add the \textit{-u|-{}-include-untracked} option to include untracked files as well, namely \mycmd{git stash -u};
+  \item[\mybulletlvB] new files added within WT that have not been staged yet (aka \textit{untracked}, i.e. not part of the versioning yet) \mydiv add the \textit{-u|-{}-include-untracked} option to include untracked files as well, namely \mycmd{git stash -u};
   \item[\mybulletlvB] ignored files (i.e. part of the \textit{.gitignore} file) \mydiv add the \textit{-a|-{}-all} option to include both untracked files and changes to ignored files as well, namely \mycmd{git stash -a}.
 \end{itemize}
+\myparvspace
+
+\item[\mybulletlvA] To exclude staged changes from being stashed (and thus, to stash only unstaged and potentially untracked changed), add the \textit{keep-index} option \mydiv \mycmd{git stash -k [...]}.
 \myparvspace
 
 \item[\mybulletlvA] The user is not limited to a single stash at a time, but can push multiple times to create multiple stash entries in sequence. By default, stash entries are identified simply with a \textit{WIP} (aka \textit{Work In Progress}) label linked to the branch-commit pair the stash entry was generated from. The \mycmd{git stash list} command can be used to list all stash entries currently stored within the stashing area. However, after a while it can be difficult to remember what each stash entry contains, because each of them is identified with a string like \textit{stash@\{0\}: WIP on bugfix\_123: 2e16987} or \textit{stash@\{4\}: WIP on develop: f955ab0}. To provide a clearer and more detailed tracking, it is recommended to include a description to each stash entry through the \textit{-m|save "<message>"} option, namely \mycmd{git stash -m|save "<message>"} (e.g. \textit{git stash -m "stashed changes on xyz.c" -u}).

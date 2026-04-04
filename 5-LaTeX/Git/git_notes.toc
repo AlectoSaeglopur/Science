@@ -31,5 +31,5 @@
 \contentsline {section}{\numberline {30}Bisect}{23}{section.30}%
 \contentsline {section}{\numberline {31}Alias}{25}{section.31}%
 \contentsline {section}{\numberline {32}GUI}{25}{section.32}%
-\contentsline {section}{\numberline {33}Hooks}{25}{section.33}%
+\contentsline {section}{\numberline {33}Hooks}{26}{section.33}%
 \contentsline {section}{\numberline {34}Various}{26}{section.34}%
