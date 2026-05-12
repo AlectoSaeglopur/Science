@@ -14,7 +14,6 @@
 
 
 
-
 % ADD PACKAGES %%
 
 \usepackage[english]{babel}						% to enable language checker
@@ -49,6 +48,7 @@
           \pagestyle{plain}}}
 
 
+
 %% PERSONAL INFO AND CONTACTS %%
 
 \firstname{\vspace{.2cm} \hspace{-0.8cm} {\fontsize{35}{35}\selectfont Filippo Valmori}}
@@ -59,7 +59,7 @@
 \email{filippo.valmori@gmail.com}
 \homepage{filippovalmori.wixsite.com/eletlcdsp}
 \social[linkedin]{linkedin.com/in/valmorif}
-\social[skype]{filippo.valmori}
+%\social[skype]{filippo.valmori}
 \photo[100pt][0.6pt]{Photo.jpg}
 
 
@@ -76,7 +76,6 @@
 
 \vspace{0.25cm}
 
-
 \section{Personal information}
 
 \cvline{\textit{name and surname}}{Filippo Valmori}
@@ -92,17 +91,24 @@
 \section{Work experience}
 
 \cvline{Nov. 2023 - present \:  $\bullet$}{\textbf{Embedded FW Engineer} at \textbf{Electrolux S.p.A.} (Forl\`i, Italy) \vspace{0.06cm} \newline
-Engaged in the food-preparation field, as part of the R\&D team, in the embedded firmware development of kitchen appliances (especially ovens, induction hobs and hoods), with specific tasks concerning:
+Engaged in the food-preparation field, as part of the R\&D team, in the embedded firmware coordination and development of kitchen appliances (especially ovens, induction hobs and cooker hoods), with specific tasks concerning:
 \begin{itemize}
-  \item[$\cdot$] embedded firmware programming of 32-bit ARM Cortex-M0$+$ and -M7 microcontrollers for power and user-interface boards, with special focus on UI graphical design based on Figma/Zeplin;
-  \item[$\cdot$] dealing with connectivity (BLE, Wi-Fi and infra-red) and safety (POST/BIST mechanisms for class-B certification) topics.
+  \item[$\cdot$] coordinating software team activities in the role of product owner (e.g. assigning tasks and priorities to team members, interfacing with system and PMO teams, Jira board handler and Scrum master, evaluating feasibility and effort estimation for new projects);
+  \item[$\cdot$] embedded firmware programming on 32-bit ARM Cortex-M7 microcontrollers for hobs user-interface (UI) boards, with special focus on cooking algorithms implementation and TFT display graphic design based on \textit{Figma} and \textit{Zeplin} tools;
+  \item[$\cdot$] embedded firmware programming on 32-bit ARM Cortex-M0$+$ microcontrollers for hoods UI, power and peripheral boards, with special focus respectively on loads control (e.g. asynchronous/brushless motor and LED driver), interaction/notification from/to the user and air-quality monitoring;
+  \item[$\cdot$] development of Python tools for C code generation, configuration debug/analysis, and software release automatization;
+  \item[$\cdot$] supporting on additional topics, such as connectivity (BLE, Wi-Fi and infra-red), safety (POST/BIST mechanisms for class-B certification), and touch-tuning of capacitive keyboards.
 \end{itemize}
 }
 
+\vspace{0.35cm}
+
 \cvline{Feb. 2021 - Oct. 2023 \:  $\bullet$}{\textbf{HW/FW Engineer} at \textbf{Eaton Industries GmbH} (Vienna, Austria) \vspace{0.06cm} \newline
-Engaged in the power electronics field, as part of the R\&D team, in the embedded hardware and firmware development of domotic, industrial and  automotive safety devices, in particular with tasks concerning:
+Engaged in the power electronics field, as part of the R\&D team, in the embedded hardware and firmware development of domotic, industrial and  automotive safety devices, in particular with tasks concerning:}
+\newpage
+\cvline{}{
 \begin{itemize}
-  \item[$\cdot$] embedded firmware programming of 16-bit dsPIC33 single/dual-core microcontrollers for solid-state \textit{circuit breaker} applications, included writing of hardware-specific \textit{board support package} (BSP), and with increasing interest in cyber-security mechanisms;
+  \item[$\cdot$] embedded firmware programming on 16-bit dsPIC33 single/dual-core microcontrollers for solid-state \textit{circuit breaker} applications, included writing of hardware-specific \textit{board support package} (BSP), and with increasing interest in cyber-security mechanisms;
   \item[$\cdot$] simulation and modelling of solid-state breakers \textit{overload} and \textit{short-circuit} algorithms, replicating the thermal/electro-magnetic behavior of standard mechanical devices;
   \item[$\cdot$] development of GUI interface in Python for external monitoring of MCU board status registers and updating of its parameters at run-time;
   \item[$\cdot$] design, choice of components and documentation drafting of MCU subsystems in terms of schematic, BoM, and firmware documentation;
@@ -111,20 +117,20 @@ Engaged in the power electronics field, as part of the R\&D team, in the embedde
 \end{itemize}
 }
 
+\vspace{0.35cm}
+
 \cvline{Oct. - Dec. 2020 \:  $\bullet$}{\textbf{DSP/RF Engineer} at \textbf{Leaf Space S.r.l.} (Lomazzo, Italy) \vspace{0.06cm} \newline
 Engaged in the aerospace field in the DSP and radio-frequency (RF) development of shared and distributed \textit{ground station} services, in particular with tasks concerning:
 \begin{itemize}
   \item[$\cdot$] design of RF transmitting/receiving communication chains based on USRP B200 and N200 \textit{Software Defined Radio} (SDR) in GNU Radio / Linux environment for applications up to 10 Mb/s in the VHF, UHF, S and X bands;
   \item[$\cdot$] implementation of ad hoc signal processing algorithms in Python and C/C++ (\textit{e.g.} about synchronization, filtering, modulation, channel coding, etc.);
-%\end{itemize}
-%}
-%\cvline{}{
-%\begin{itemize}
   \item[$\cdot$] knowledge and adaptation of most popular RF protocols (\textit{e.g.} DVB-S, DVB-S2 and CCSDS) to customer's requests;
   \item[$\cdot$] laboratory integration testing with customer's modules, included hardware setup and test reports;
   \item[$\cdot$] support for operations and problem-solving during missions.
 \end{itemize}
 }
+
+\vspace{0.35cm}
 
 \cvline{Jul. 2016 - Sep. 2020 \:  $\bullet$}{\textbf{ELE/TLC Engineer} at \textbf{SITAEL S.p.A.} (Forl\`i, Italy) \vspace{0.06cm} \newline
 Engaged in the aerospace field in the design and development of digital and RF electronic systems for \textit{smallsat} platforms in cooperation with the \textit{European Space Agency} (ESA), in particular with tasks concerning:
@@ -138,6 +144,8 @@ Engaged in the aerospace field in the design and development of digital and RF e
   \item[$\cdot$] support for G/S post-launch operations with activities of data analysis and post-processing.
 \end{itemize}
 }
+
+\vspace{0.35cm}
 
 \cvline{Apr. - Jun. 2016 \:  $\bullet$}{\textbf{Post-degree researcher} at \textbf{University of Bologna} (Cesena, Italy) \vspace{0.06cm} \newline
 Further development and finalization of Master's thesis, funded by \textit{Consorzio Nazionale Interuniversitario per le Telecomunicazioni} (CNIT), oriented towards the participation at \textit{International Conference on Ubiquitous Wireless Broadband} (ICUWB) and the publication of a scientific article in IEEE journal [1].}
@@ -161,7 +169,7 @@ Further development and finalization of Master's thesis, funded by \textit{Conso
   \item[$\cdot$] experimental degree thesis about \textit{flicker noise} and reliability study of power-MOSFET devices under stress and after subsequent annealing recovery.
 \end{itemize}}
 
-\vspace{-0.15cm}
+\vspace{0.25cm}
 
 
 \section{Language abilities}
@@ -169,24 +177,26 @@ Further development and finalization of Master's thesis, funded by \textit{Conso
 \cvline{\textit{English}}{Proficient}
 \cvline{\textit{German}}{Basic}
 
-\newpage
+\vspace{0.25cm}
 
 
 \section{Computer and working skills}
 
 \cvline{\textit{Operating systems}}{Windows, Linux, FreeRTOS, RTEMS.}
 \cvline{\textit{Software languages}}{C/\Cpp, Python, ASM, VHDL, XML, Java.}
-\cvline{\textit{Scientific softwares}}{MATLAB, LabVIEW, GNU Radio, LTspice, Quartus, Altium Designer, MPLAB, IAR, Eclipse, PlantUML, Doxygen, LaTeX, J-Link RTT.}
+\cvline{\textit{Scientific softwares}}{MATLAB, LabVIEW, GNU Radio, LTspice, Quartus, Altium Designer, MPLAB, IAR-EW, Eclipse, PlantUML, Doxygen, LaTeX, J-Link RTT, Make, CMake.}
 \cvline{\textit{Further competences}}{
 \begin{itemize}
-  \item[$\cdot$] Proficient in firmware versioning tools (Git and TortoiseSVN) and MISRA static analysis validation (PC-Lint);
-  \item[$\cdot$] Proficient in communication protocols (e.g. UART, SPI, I2C, CAN, DMA);
-  \item[$\cdot$] Experience in optimized fixed-point arithmetic;  
-  \item[$\cdot$] Experience with EDA softwares (Altium Designer, KiCad);
-  \item[$\cdot$] FPGA prototyping (Intel Cyclone and MAX 10);
-  \item[$\cdot$] DSP development of RTX chains based on \textit{software-defined radio} and GNU Radio,
+  \item[$\cdot$] Proficient in both bare-metal and object oriented programming;
+  \item[$\cdot$] Proficient in software versioning tools (Git and TortoiseSVN) and MISRA static analysis validation (PC-Lint);
+  \item[$\cdot$] Proficient in Jira project-tracking and integration with Bitbucket/GitHub source code repositories;
+  \item[$\cdot$] Proficient in communication protocols (e.g. UART, SPI, I2C, CAN);
   \item[$\cdot$] Proficient in laboratory instrumentation use (\textit{e.g.} oscilloscope, spectrum analyzer, function generator);
-  \item[$\cdot$] GUI programming based on Python (Qt/Tkinter);
+  \item[$\cdot$] Experience in optimized fixed-point arithmetic and unit-testing;  
+  \item[$\cdot$] Experience with EDA softwares (Altium Designer, KiCad);
+  \item[$\cdot$] Experience in FPGA prototyping (Intel Cyclone and MAX 10);
+  \item[$\cdot$] Experience in DSP development of RTX chains based on \textit{software-defined radio} and GNU Radio,
+  \item[$\cdot$] Experience in GUI programming based on Python (Qt/Tkinter);
   \item[$\cdot$] Setup of test benches exploiting remote and automatic instrumentation controlling based on PyVISA;
   \item[$\cdot$] Experience with Arduino and Raspberry Pi;
   \item[$\cdot$] PCB soldering skills.

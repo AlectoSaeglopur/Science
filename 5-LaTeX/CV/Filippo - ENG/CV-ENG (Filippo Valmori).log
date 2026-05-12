@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2025.9.28)  7 NOV 2025 21:01
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2025.9.28)  12 MAY 2026 21:29
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1648,14 +1648,6 @@ LaTeX Font Info:    Font shape `U/fontawesomebrands0/solid/n' in size <9> not a
 vailable
 (Font)              Font shape `U/fontawesomebrands0/regular/n' tried instead o
 n input line 72.
-LaTeX Font Info:    Trying to load font information for U+fontawesomebrands1 on
- input line 72.
-
-(c:/texlive/2025/texmf-dist/tex/latex/fontawesome5/ufontawesomebrands1.fd)
-LaTeX Font Info:    Font shape `U/fontawesomebrands1/solid/n' in size <9> not a
-vailable
-(Font)              Font shape `U/fontawesomebrands1/regular/n' tried instead o
-n input line 72.
 \makecvheadpicturebox=\box73
 <Photo.jpg, id=42, 382.42876pt x 547.2947pt>
 File: Photo.jpg Graphic file (type jpg)
@@ -1710,14 +1702,13 @@ LaTeX Font Info:    Font shape `U/ntxexa/m/n' will be
 texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}{c:/texlive/2025/texmf-dist
 /fonts/enc/dvips/fontawesome5/fa5free2.enc}{c:/texlive/2025/texmf-dist/fonts/en
 c/dvips/fontawesome5/fa5free1.enc}{c:/texlive/2025/texmf-dist/fonts/enc/dvips/f
-ontawesome5/fa5brands0.enc}{c:/texlive/2025/texmf-dist/fonts/enc/dvips/fontawes
-ome5/fa5brands1.enc} <./Photo.jpg>]
+ontawesome5/fa5brands0.enc} <./Photo.jpg>]
 
 [2]
-<Signature.jpg, id=67, 710.655pt x 245.41687pt>
+<Signature.jpg, id=66, 710.655pt x 245.41687pt>
 File: Signature.jpg Graphic file (type jpg)
 <use Signature.jpg>
-Package pdftex.def Info: Signature.jpg  used on input line 228.
+Package pdftex.def Info: Signature.jpg  used on input line 238.
 (pdftex.def)             Requested size: 106.59364pt x 36.81093pt.
 
 
@@ -1736,11 +1727,11 @@ ged.
 (rerunfilecheck)             Checksum: B9C4375D088511B4C3FBAA720D5387DE;1073.
  ) 
 Here is how much of TeX's memory you used:
- 31233 strings out of 467748
- 568466 string characters out of 5431138
- 1002001 words of memory out of 5000000
- 59273 multiletter control sequences out of 15000+600000
- 662924 words of font info for 158 fonts, out of 8000000 for 9000
+ 31210 strings out of 467748
+ 567748 string characters out of 5431138
+ 998980 words of memory out of 5000000
+ 59253 multiletter control sequences out of 15000+600000
+ 662721 words of font info for 158 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  129i,12n,129p,1023b,473s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/texlive/2025/texmf-dist/fonts/type1/public/fontawesome5/FontAwesome5Brand
@@ -1756,10 +1747,10 @@ fonts/type1/public/cm-super/sfrm3583.pfb><c:/texlive/2025/texmf-dist/fonts/type
 1/public/cm-super/sfsl0900.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/c
 m-super/sfsl1728.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sf
 ti1000.pfb><c:/texlive/2025/texmf-dist/fonts/type1/public/newtx/txsys.pfb>
-Output written on "CV-ENG (Filippo Valmori).pdf" (3 pages, 349074 bytes).
+Output written on "CV-ENG (Filippo Valmori).pdf" (3 pages, 349212 bytes).
 PDF statistics:
- 147 PDF objects out of 1000 (max. 8388607)
- 108 compressed objects within 2 object streams
+ 143 PDF objects out of 1000 (max. 8388607)
+ 105 compressed objects within 2 object streams
  12 named destinations out of 1000 (max. 500000)
  38999 words of extra memory for PDF output out of 42996 (max. 10000000)
 
