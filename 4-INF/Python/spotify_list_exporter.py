@@ -11,7 +11,7 @@
 from datetime import datetime
 from re import match
 from spotipy import Spotify                                                                 # requires "pip install spotipy"
-from spotipy.oauth2 import SpotifyClientCredentials
+from spotipy.oauth2 import SpotifyClientCredentials                                         # requires "pip install python-dotenv spotipy"
 from sys import argv
 from tabulate import tabulate                                                               # requires "pip install tabulate"
 
@@ -65,7 +65,7 @@ def get_playlist_tracks( username, playlist_id ):
 
 # retrieve playlists links from input argument
 playlist_dict = get_playlist_link(argv)       
-# loop over each playlist requested by user                                              
+# loop over each playlist requested by user
 for playlist_name, playlist_link in playlist_dict.items() :
     # authenticate session
     ccd = SpotifyClientCredentials(client_id=CLIENT_ID,client_secret=CLIENT_SECRET)
@@ -96,7 +96,8 @@ for playlist_name, playlist_link in playlist_dict.items() :
       list_text = tabulate(info_list, headers=list_headers, tablefmt="grid",
         maxcolwidths=[max_tab_width for _ in range(len(list_headers))])
       fid.write(list_text)
-    # print on terminal the playlist exporting outcome 
+    # print on terminal the playlist exporting outcome
+
     print('\n >> Execution completed for "'+playlist_name.upper()+'" playlist:')
     print('    - '+str(j+1)+' files listed')
 
@@ -104,14 +105,15 @@ for playlist_name, playlist_link in playlist_dict.items() :
 
 ### NOTES ###
 
-# 1. Use the script by runnig:
+# 1. Launch the script by runnig:
 #    - "python spotify_exporter.py 1_athena"
 #    - "python spotify_exporter.py 2_ulysses"
 #    - "python spotify_exporter.py 3_phoenix"
 #    - "python spotify_exporter.py 4_tartaros"
 #    - "python spotify_exporter.py 5_map"
 #    Or all at once with:
-#    - "python spotify_exporter.py all"
+#    - "python spotify_list_exporter.py all"
 
-# 2. The .cache file generated after executing the script can be canceled with ho harm.
-    
+# 2. The ".cache" file generated after executing the script can be canceled with ho harm.
+
+# 3. NB: Script no more working since Premium account is now needed to get credentials.
