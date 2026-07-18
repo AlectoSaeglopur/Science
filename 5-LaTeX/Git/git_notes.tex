@@ -1054,6 +1054,9 @@ but does NOT store:
 \item[\mybulletlvA] Use \mycmd{git stash drop stash@\{<num>\}} to delete a specific stash entry or \mycmd{git stash clear} to delete all of them at once.
 \myparvspace
 
+\item[\mybulletlvA] Use \mycmd{git stash show -p stash@\{<num>\}} to display the changes of a specific stash without affecting WT.
+\myparvspace
+
 \item[\mybulletlvA] Of course restoring stashed changes via \textit{pop} or \textit{apply} commands can generate conflicts if in the meanwhile the same sections of the same files have been modified. In this case, just resolve manually the conflicts on each file and then stage the changes as usual (see Section \mysecref{sec:Conflicts}).
 \myparvspace
 

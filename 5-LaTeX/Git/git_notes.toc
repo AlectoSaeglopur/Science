@@ -21,10 +21,10 @@
 \contentsline {section}{\numberline {20}Submodules}{18}{section.20}%
 \contentsline {section}{\numberline {21}Reset}{19}{section.21}%
 \contentsline {section}{\numberline {22}Revert}{20}{section.22}%
-\contentsline {section}{\numberline {23}Restore}{20}{section.23}%
+\contentsline {section}{\numberline {23}Restore}{21}{section.23}%
 \contentsline {section}{\numberline {24}Clean}{21}{section.24}%
 \contentsline {section}{\numberline {25}Log}{21}{section.25}%
-\contentsline {section}{\numberline {26}Show}{21}{section.26}%
+\contentsline {section}{\numberline {26}Show}{22}{section.26}%
 \contentsline {section}{\numberline {27}Diff}{22}{section.27}%
 \contentsline {section}{\numberline {28}Blame}{22}{section.28}%
 \contentsline {section}{\numberline {29}Cherry Pick}{22}{section.29}%
@@ -32,4 +32,4 @@
 \contentsline {section}{\numberline {31}Alias}{25}{section.31}%
 \contentsline {section}{\numberline {32}GUI}{25}{section.32}%
 \contentsline {section}{\numberline {33}Hooks}{26}{section.33}%
-\contentsline {section}{\numberline {34}Various}{26}{section.34}%
+\contentsline {section}{\numberline {34}Various}{27}{section.34}%
