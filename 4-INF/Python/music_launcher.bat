@@ -5,7 +5,7 @@
 :: path to script
 set PYSCRIPT=H:\Science\4-INF\Python\music_launcher.py
 :: script options
-set PYOPTIONS=--size 20
+set PYOPTIONS=--size 40
 
 :: set loop starting point
 :loop

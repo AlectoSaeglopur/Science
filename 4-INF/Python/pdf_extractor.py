@@ -4,14 +4,12 @@
 ### LIBRARIES ###
 
 import fitz                                                                         # requires "pip install PyMuPDF"
-from os import system                                                               # to call "clear" or "cls" shell functions
-
 
 
 ### PARAMETERS ###
 
 file_path = "H:/Ebooks/Quotes/"                                                     # path to .pdf file
-file_name = "L'ultima pagina (Susanna Schimperna, 2020)"                            # name of .pdf file to be scanned [NB: see NOTE#1]
+file_name = "I dialoghi di Confucio (Zeno Ferri, 2022)"                             # name of .pdf file to be scanned [NB: see NOTE#1]
 annot_type = 'Underline'                                                            # annotations type to search (use 'Highlight' or 'Underline')
 delta = [5, 5]                                                                      # delta for annotations boundary for X-Y coordinates [NB: to be adjusted for specific file]
 sep_char = '\n\n'                                                                   # separation-characters added between consecutive annotations
@@ -87,7 +85,6 @@ def capitalize_text_incipit( ann_text ) :
         if ann_text[j].isalpha() :
             ann_text = ann_text[:j]+ ann_text[j].capitalize()+ann_text[j+1:]
             break
-        print(ann_text[j])
     return ann_text
 
 def change_wrong_end_char( ann_text ) :
@@ -150,7 +147,7 @@ def check_end_condition( word_coords, annot_coords) :
 ### PROCESSING ###
 
 # load data structure of pdf file
-file_struct = fitz.open(file_path+file_name + input_ext)
+file_struct = fitz.open(file_path + file_name + input_ext)
 # retrieve overall number of pages
 pages_num = len(file_struct)
 # initialize overall annotations counter and text
@@ -236,7 +233,6 @@ with open(file_path + file_name + output_ext, 'w', encoding='utf-8') as fid :
 
 ### RESULTS ###
 
-system("cls")
 print("\n" + annot_text_ovrl)
 print("\n -----------\n")
 print(" - Scanned file : " + file_name + '.pdf')
