@@ -9,7 +9,7 @@ import fitz                                                                     
 ### PARAMETERS ###
 
 file_path = "H:/Ebooks/Quotes/"                                                     # path to .pdf file
-file_name = "I dialoghi di Confucio (Zeno Ferri, 2022)"                             # name of .pdf file to be scanned [NB: see NOTE#1]
+file_name = "La neve dell'ammiraglio (Alvaro Mutis, 1986)"                          # name of .pdf file to be scanned [NB: see NOTE#1]
 annot_type = 'Underline'                                                            # annotations type to search (use 'Highlight' or 'Underline')
 delta = [5, 5]                                                                      # delta for annotations boundary for X-Y coordinates [NB: to be adjusted for specific file]
 sep_char = '\n\n'                                                                   # separation-characters added between consecutive annotations
