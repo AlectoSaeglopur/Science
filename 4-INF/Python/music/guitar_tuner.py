@@ -17,7 +17,7 @@ ansi_style_table = \
   'italic':         '\033[3m',
   'underline':      '\033[4m',
   'end':            '\033[0m',
-}    
+}
 
 
 
@@ -34,17 +34,22 @@ def throw_exception( error_message ) :
   raise Exception(err_msg)
 
 def preliminary_checks( ) :
-  # checks custom notes number
+  # check custom notes number
   if len(cst_tuning) != strings_num :
     err_msg = 'Invalid number of strings: ' + str(len(cst_tuning))
     throw_exception(err_msg)
-  # checks custom notes IDs
+  # check custom notes IDs
   for cst_note in cst_tuning :
     if not(cst_note in full_scale) :
       err_msg = 'Invalid note: ' + str(cst_note)
       throw_exception(err_msg)
 
-def format_list( tuning_list ) :
+def get_note_from_offset( base_note, ofst_idx ) :
+  base_idx = full_scale.index(base_note)
+  ofst_note = full_scale[(base_idx + ofst_idx) % notes_num]
+  return ofst_note
+
+def format_notes( tuning_list ) :
   tuning_string = ''
   for idx in range(len(tuning_list)) :
     tuning_string += tuning_list[idx]
@@ -52,10 +57,6 @@ def format_list( tuning_list ) :
       tuning_string += ' '
   return tuning_string
 
-def get_note_from_offset( base_note, ofst_idx ) :
-  base_idx = full_scale.index(base_note)
-  ofst_note = full_scale[(base_idx + ofst_idx) % notes_num]
-  return ofst_note
 
 
 ### PROCESSING ###
@@ -96,10 +97,10 @@ if max_pos_delta > 0 :
 ### RESULTS ###
 
 #print('+++ TUNER +++')
-print('* Original Tuning: ' + format_list(std_tuning))
-print('\n>> Cap.0 | ' + format_list(cst_tuning) + ' | ' + format_list(opt_delta_tuning))
+print('* Original Tuning: ' + format_notes(std_tuning))
+print('\n>> Cap.0 | ' + format_notes(cst_tuning) + ' | ' + format_notes(opt_delta_tuning))
 if max_pos_delta > 0 :
-  print('\n>> Cap.' + str(max_pos_delta) + ' | ' + format_list(cst_safe_tuning) + ' | ' + format_list(neg_delta_tuning))
+  print('\n>> Cap.' + str(max_pos_delta) + ' | ' + format_notes(cst_safe_tuning) + ' | ' + format_notes(neg_delta_tuning))
 
 
 
