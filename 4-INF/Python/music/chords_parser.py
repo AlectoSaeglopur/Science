@@ -1,20 +1,12 @@
-
 ### LIBRARIES ###
 
+import sys as sys
 import tabulate as tab
-
-
-
-### PARAMETERS ###
-
-chord_id = 'Cm7'
 
 
 
 ### CONSTANTS ###
 
-full_scale = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B']
-notes_num = len(full_scale)
 ansi_style_table = \
 {
   'yellow':         '\033[1;93m',
@@ -23,6 +15,8 @@ ansi_style_table = \
   'underline':      '\033[4m',
   'end':            '\033[0m',
 }
+
+full_scale = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B']
 
 scale_grades_list = \
 {
@@ -37,7 +31,6 @@ scale_grades_list = \
   '7-^':    10,
   '7+^':    11,
 }
-
 
 chord_variations_list = \
 {
@@ -55,7 +48,6 @@ chord_variations_list = \
 
 
 
-
 ### FUNCTIONS ###
 
 def throw_exception( error_message ) :
@@ -68,7 +60,14 @@ def throw_exception( error_message ) :
   # trigger error
   raise Exception(err_msg)
 
-def preliminary_checks( ) :
+def fetch_argument( input_args ) :
+  args_offset = 1
+  if len(input_args) != 1 + args_offset :
+    err_msg = 'Invalid number of inputs arguments: 1 expected'
+    throw_exception(err_msg)
+  return input_args[args_offset]
+
+def preliminary_checks( chord_id ) :
   # check chord base
   chord_base = ''
   for note_id in full_scale :
@@ -86,6 +85,7 @@ def preliminary_checks( ) :
   return chord_base, chord_var
 
 def get_note_from_offset( base_note, ofst_idx ) :
+  notes_num = len(full_scale)
   base_idx = full_scale.index(base_note)
   ofst_note = full_scale[(base_idx + ofst_idx) % notes_num]
   return ofst_note
@@ -101,14 +101,15 @@ def format_grades( grades_dict ) :
   grades_list = []
   for grade_key in grades_dict.keys() :
     grades_list.append([grade_key, grades_dict[grade_key]])
-  grades_string = tab.tabulate(grades_list)
+  grades_string = tab.tabulate(grades_list, headers=[chord_id, 'chord'], tablefmt="grid", numalign="center", stralign="left", maxcolwidths=None)
   return grades_string
 
 
 
 ### PROCESSING ###
 
-chord_base, chord_var = preliminary_checks()
+chord_id = fetch_argument(sys.argv)
+chord_base, chord_var = preliminary_checks(chord_id)
 grades_dict = get_notes_from_chord(chord_base, chord_var)
 
 
@@ -117,6 +118,5 @@ grades_dict = get_notes_from_chord(chord_base, chord_var)
 
 print('+++++++++++++++++++++')
 print('+++ CHORDS PARSER +++')
-print('+++++++++++++++++++++')
-print('\n* ' + chord_id + ' chord >>')
+print('+++++++++++++++++++++\n')
 print(format_grades(grades_dict))
