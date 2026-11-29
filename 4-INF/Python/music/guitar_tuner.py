@@ -1,7 +1,8 @@
 
-### PARAMETERS ###
+### LIBRARIES ###
 
-cst_tuning = ['B', 'D', 'D', 'D', 'D', 'D']
+import sys as sys
+import tabulate as tab
 
 
 
@@ -33,6 +34,13 @@ def throw_exception( error_message ) :
   # trigger error
   raise Exception(err_msg)
 
+def fetch_argument( input_args ) :
+  args_offset = 1
+  if len(input_args) != 6 + args_offset :
+    err_msg = 'Invalid number of inputs arguments: 6 expected'
+    throw_exception(err_msg)
+  return input_args[args_offset :]
+
 def preliminary_checks( ) :
   # check custom notes number
   if len(cst_tuning) != strings_num :
@@ -57,11 +65,20 @@ def format_notes( tuning_list ) :
       tuning_string += ' '
   return tuning_string
 
+def format_tuning( ) :
+  tuning_list = []
+  tuning_list.append(['0', ' '.join(cst_tuning), ' '.join(opt_delta_tuning)])
+  if max_pos_delta > 0 :
+    tuning_list.append([str(max_pos_delta), ' '.join(cst_safe_tuning), ' '.join(neg_delta_tuning)])
+  tuning_string = tab.tabulate(tuning_list, headers=['Capo', 'Tuning', 'Delta'], tablefmt="grid", numalign="center", stralign="left", maxcolwidths=None)
+  return tuning_string
+
 
 
 ### PROCESSING ###
 
 strings_num = len(std_tuning)
+cst_tuning = fetch_argument(sys.argv)
 preliminary_checks()
 opt_delta_tuning = []
 # loop over each string
@@ -96,15 +113,22 @@ if max_pos_delta > 0 :
 
 ### RESULTS ###
 
-#print('+++ TUNER +++')
-print('* Original Tuning: ' + format_notes(std_tuning))
-print('\n>> Cap.0 | ' + format_notes(cst_tuning) + ' | ' + format_notes(opt_delta_tuning))
-if max_pos_delta > 0 :
-  print('\n>> Cap.' + str(max_pos_delta) + ' | ' + format_notes(cst_safe_tuning) + ' | ' + format_notes(neg_delta_tuning))
+print('++++++++++++++++++++')
+print('+++ GUITAR TUNER +++')
+print('++++++++++++++++++++\n')
+print(format_tuning())
 
 
 
 ### NOTES ###
 
+# 1. How to use the scripts
+#    - run "cls && guitar_tuner.py TUNING" (e.g. TUNING = B D D D D D)
+
+
+
+### @TODOS ###
+
 # - create chord recognizer
-# - create GUI
+# - unify with chords parser
+# - create GUI and app

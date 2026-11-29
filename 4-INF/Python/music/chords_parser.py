@@ -1,3 +1,4 @@
+
 ### LIBRARIES ###
 
 import sys as sys
@@ -120,3 +121,10 @@ print('+++++++++++++++++++++')
 print('+++ CHORDS PARSER +++')
 print('+++++++++++++++++++++\n')
 print(format_grades(grades_dict))
+
+
+
+### NOTES ###
+
+# 1. How to use the scripts
+#    - run "cls && chords_parser.py CHORD" (e.g. CHORD = Cm7)
