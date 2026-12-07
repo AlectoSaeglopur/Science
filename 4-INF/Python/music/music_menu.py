@@ -138,10 +138,6 @@ def display_menu( window ) :
           else :
             err_msg = 'Invalid tree node: ' + str(branch_child)
             cdf.throw_exception(err_msg)
-
-
-
-
       else:
         window.addstr('\nThe pressed key "{}" ({}) is not associated to any menu function\n'.format(chr(input_char), input_char))
         window.nodelay(False)
@@ -157,10 +153,10 @@ def display_menu( window ) :
 
 if __name__ == '__main__':
   window = cur.initscr()                             # initialize the library and return a WindowObject representing the whole screen
-  window.keypad(True)                                   # allow escape sequences generated via keyboard to be interpreted by curses
+  window.keypad(True)                                # allow escape sequences generated via keyboard to be interpreted by curses
   cur.cbreak()                                       # keys are read one by one (no need to wait for Enter or new line)
   cur.noecho()                                       # echoing of input characters is turned off
-  window.nodelay(True)                                  # makes input reads non-blocking, i.e. script does not pause waiting for a key press (when no input is ready -1 is returned)
+  window.nodelay(True)                               # makes input reads non-blocking, i.e. script does not pause waiting for a key press (when no input is ready -1 is returned)
   color_pairs = initialize_colors()
   cur.curs_set(False)                                # hide cursor during execution
   entry_idx_sequence = [0]

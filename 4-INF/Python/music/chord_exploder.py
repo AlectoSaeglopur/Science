@@ -43,38 +43,20 @@ chord_variations_list = \
 
 ### FUNCTIONS ###
 
-def throw_exception( error_message ) :
-  ''' Function to raise exceptions and highlight error message. '''
-  # define terminal colors for error and reset modes
-  err_color = cdf.ansi_style_table['yellow']
-  rst_color = cdf.ansi_style_table['end']
-  # concatenate error message and throw exception
-  err_msg = err_color + error_message + rst_color
-  # trigger error
-  raise Exception(err_msg)
-
-def fetch_argument( input_args ) :
-  args_offset = 1
-  if len(input_args) != 1 + args_offset :
-    err_msg = 'Invalid number of inputs arguments: 1 expected'
-    throw_exception(err_msg)
-  return input_args[args_offset]
-
 def preliminary_checks( chord_id ) :
   # check chord base
   chord_base = ''
   for note_id in cdf.full_scale_notes_list :
     if chord_id.startswith(note_id) :
       chord_base = note_id
-      break
   if not(chord_base) :
     err_msg = 'Invalid chord base: ' + str(chord_id)
-    throw_exception(err_msg)
+    cdf.throw_exception(err_msg)
   # check chord variant
   chord_var = chord_id[len(chord_base):]
   if not(chord_var in chord_variations_list.keys()) :
     err_msg = 'Invalid chord variant: ' + str(chord_var)
-    throw_exception(err_msg)
+    cdf.throw_exception(err_msg)
   return chord_base, chord_var
 
 def get_note_from_offset( base_note, ofst_idx ) :
@@ -94,7 +76,8 @@ def format_grades( chord_id, grades_dict ) :
   grades_list = []
   for grade_key in grades_dict.keys() :
     grades_list.append([grade_key, grades_dict[grade_key]])
-  grades_string = tab.tabulate(grades_list, headers=[chord_id, 'chord'], tablefmt="grid", numalign="center", stralign="left", maxcolwidths=None)
+  grades_string = tab.tabulate(grades_list, headers=chord_id, tablefmt="grid", numalign="center", stralign="left", maxcolwidths=None)
+  grades_string = cdf.format_tabulate_header(grades_string, chord_id)
   return grades_string
 
 def print_list( window, strings_list ) :
